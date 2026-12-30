@@ -1,0 +1,6 @@
+vendor/
+.venv/
+.deps/
+.cache/
+data/
+__pycache__/

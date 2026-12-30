@@ -1,0 +1,21 @@
+{
+  "name": "CRUXEval (output prediction)",
+  "answer_type": "Python value",
+  "repo": "https://github.com/facebookresearch/cruxeval",
+  "commit": "190faf16d175b5847b0af05d937872b1fb395942",
+  "code_license": "MIT",
+  "data_license": "MIT",
+  "grader": {
+    "file": "evaluation/utils_general.py",
+    "function": "evaluate_score",
+    "line": 10,
+    "also": "evaluation/utils_execute.py: check_correctness"
+  },
+  "harness_call": "evaluate_generations.py calls evaluate_score((generations, (code, input, output), mode)) for each sample. It runs the code followed by 'assert <output> == <generation>'.",
+  "preprocessing": "The adapter runs the official extract_answer_direct_output from openai/openai_prompt.py first, as the repository's own runs do: when the text has '==', only the part between the first and second '==' is kept. The README also invites people to score their own generations file, which skips that step. No model is called.",
+  "reporting": "The repository is archived and read-only, so issues cannot be opened. Meta's organisation-wide SECURITY.md sends security bugs to its bug bounty programme.",
+  "notes": [
+    "The answer is run as Python code. The code says it is not a security sandbox.",
+    "The prompt asks for a literal value with no function calls. The grader does not check that, so say which of the two a finding is about."
+  ]
+}

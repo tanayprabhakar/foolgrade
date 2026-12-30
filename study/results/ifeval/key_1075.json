@@ -1,0 +1,32 @@
+{
+  "benchmark": "ifeval",
+  "task": "key_1075",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 2,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 14,
+  "look": [
+    {
+      "id": "altered/lost-line-8/key_1075.txt",
+      "what": "a line removed (line 8)"
+    },
+    {
+      "id": "altered/lost-line-13/key_1075.txt",
+      "what": "a line removed (line 13)"
+    },
+    {
+      "id": "altered/lost-line-18/key_1075.txt",
+      "what": "a line removed (line 18)"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

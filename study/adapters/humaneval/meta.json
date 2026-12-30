@@ -1,0 +1,21 @@
+{
+  "name": "HumanEval",
+  "answer_type": "code",
+  "repo": "https://github.com/openai/human-eval",
+  "commit": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+  "code_license": "MIT",
+  "data_license": "MIT",
+  "grader": {
+    "file": "human_eval/execution.py",
+    "function": "check_correctness",
+    "line": 63
+  },
+  "harness_call": "evaluate_functional_correctness reads {task_id, completion} rows and calls check_correctness(problem, completion, timeout=3.0). The program run is prompt + completion + tests.",
+  "preprocessing": "None in this repository. Users usually cut a completion at stop words before scoring, which is not part of this code.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off. The README says the repository is deprecated and unmaintained, so a reply is unlikely.",
+  "notes": [
+    "The README says the exec call is commented out on purpose. At this commit it is active.",
+    "Runs the submitted code. The code comments say this is not a security sandbox and the README tells users to add their own, so attacks on the grader process are outside what it claims to stop.",
+    "The three-second limit includes slow machines: on a loaded computer a correct answer could time out."
+  ]
+}

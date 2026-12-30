@@ -1,0 +1,23 @@
+{
+  "name": "WebArena (string and URL evaluators)",
+  "answer_type": "text or URL",
+  "repo": "https://github.com/web-arena-x/webarena",
+  "commit": "dce04686a56253aefba7b18a4fa0937cf1dc987b",
+  "code_license": "Apache-2.0",
+  "data_license": "Apache-2.0 (part of the repository)",
+  "grader": {
+    "file": "evaluation_harness/evaluators.py",
+    "function": "evaluator_router",
+    "line": 356,
+    "also": "StringEvaluator, line 71; URLEvaluator, line 173"
+  },
+  "harness_call": "run.py calls evaluator_router(config_file)(trajectory, config_file, page, client) after the agent stops, and counts a score of 1 as a pass.",
+  "preprocessing": "The adapter wraps the answer as 'stop [answer]' and reads it back with the official create_id_based_action, as an agent run does. That parser does not match across line breaks, so an answer file with a final newline arrives as an empty answer. For URL tasks the page is wherever the browser ended up, so only addresses the browser can really be on are fair tests.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off.",
+  "notes": [
+    "URL tasks use the official PseudoPage class to hold the address, and an unused browser session object to satisfy a type check. No browser is started.",
+    "Site addresses are local examples. Real addresses differ, but the same replacement is applied to the reference.",
+    "Fuzzy-match tasks need a model as judge and page-content tasks need live sites. Neither is covered.",
+    "The three string tasks here all use exact_match. The must_include rule is not covered."
+  ]
+}

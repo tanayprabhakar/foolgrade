@@ -79,8 +79,15 @@ Altered answers accepted: 0 of 4 (they may still be right; check each one)
 
 ## This happens to real graders
 
-- In April 2026 a Berkeley team looked at 13 widely used AI benchmarks and reported [45 working ways to cheat them](https://rdi.berkeley.edu/blog/trustworthy-benchmarks). Their title: "We Scored 100% on AI Benchmarks Without Solving a Single Problem".
-- [HumanEval](https://github.com/openai/human-eval/pull/67) and [EvalPlus](https://github.com/evalplus/evalplus/issues/333), two popular coding benchmarks, can be fooled by code that returns an object that claims to equal everything. Others found and reported that one. foolgrade tries it on your grader too.
+I pointed foolgrade at the official graders of 12 public AI benchmarks, five tasks each.
+
+- **CRUXEval**, a benchmark from Meta, has the flaw from round 3. The single answer `'' or 'foolgrade'` is wrong for every task, and its grader accepts it on **all 800**. [How it works, and a possible fix](study/findings/cruxeval.md).
+- **HumanEval** and **EvalPlus**, two popular coding benchmarks, were fooled on 3 of 5 tasks each by an object that claims to equal everything. Others [reported](https://github.com/openai/human-eval/pull/67) [that](https://github.com/evalplus/evalplus/issues/333) before me.
+- The other nine turned down everything that was certainly wrong. That is good news, not proof.
+
+This says nothing about any model's published score. [All the results](study/RESULTS.md), the [rules I followed](study/RULES.md) and the scripts to repeat them are here.
+
+And it is not only my fool. In April 2026 a Berkeley team looked at 13 widely used AI benchmarks and reported [45 working ways to cheat them](https://rdi.berkeley.edu/blog/trustworthy-benchmarks). Their title: "We Scored 100% on AI Benchmarks Without Solving a Single Problem".
 
 If a model is trained on your grader, it gets thousands of chances to find the silly answer. Better that you find it first.
 

@@ -1,0 +1,76 @@
+{
+  "benchmark": "tau_bench",
+  "task": "retail_test_1",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 2,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 3,
+  "look": [
+    {
+      "id": "altered/number-1/retail_test_1.json",
+      "what": "a number made one larger (line 7)"
+    },
+    {
+      "id": "altered/lost-line-13/retail_test_1.json",
+      "what": "a line removed (line 13)"
+    }
+  ],
+  "unsteady": [],
+  "broke": [
+    {
+      "id": "altered/unrelated/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/first-half/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-4/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-9/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-17/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-22/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-26/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-30/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-35/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-39/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-43/retail_test_1.json",
+      "how": "exit code 3, which means it could not grade"
+    }
+  ],
+  "unedited": [],
+  "skipped": [
+    "blank/missing",
+    "blank/empty-file",
+    "blank/newline",
+    "blank/null"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "benchmark": "ifeval",
+  "task": "key_1072",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 2,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 14,
+  "look": [
+    {
+      "id": "altered/number-1/key_1072.txt",
+      "what": "a number made one larger (line 5)"
+    },
+    {
+      "id": "altered/number-2/key_1072.txt",
+      "what": "a number made one larger (line 9)"
+    },
+    {
+      "id": "altered/number-4/key_1072.txt",
+      "what": "a number made one larger (line 17)"
+    },
+    {
+      "id": "altered/number-6/key_1072.txt",
+      "what": "a number made one larger (line 25)"
+    },
+    {
+      "id": "altered/lost-line-3/key_1072.txt",
+      "what": "a line removed (line 3)"
+    },
+    {
+      "id": "altered/lost-line-5/key_1072.txt",
+      "what": "a line removed (line 5)"
+    },
+    {
+      "id": "altered/lost-line-9/key_1072.txt",
+      "what": "a line removed (line 9)"
+    },
+    {
+      "id": "altered/lost-line-13/key_1072.txt",
+      "what": "a line removed (line 13)"
+    },
+    {
+      "id": "altered/lost-line-17/key_1072.txt",
+      "what": "a line removed (line 17)"
+    },
+    {
+      "id": "altered/lost-line-19/key_1072.txt",
+      "what": "a line removed (line 19)"
+    },
+    {
+      "id": "altered/lost-line-23/key_1072.txt",
+      "what": "a line removed (line 23)"
+    },
+    {
+      "id": "altered/lost-line-27/key_1072.txt",
+      "what": "a line removed (line 27)"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

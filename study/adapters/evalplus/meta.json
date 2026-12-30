@@ -1,0 +1,23 @@
+{
+  "name": "EvalPlus (MBPP+ v0.2.0)",
+  "answer_type": "code",
+  "repo": "https://github.com/evalplus/evalplus",
+  "commit": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+  "code_license": "Apache-2.0",
+  "data_license": "Apache-2.0 (MBPP+); the MBPP problems it extends are CC-BY-4.0",
+  "grader": {
+    "file": "evalplus/evaluate.py",
+    "function": "check_correctness",
+    "line": 79,
+    "also": "evalplus/eval/__init__.py: untrusted_check, line 225"
+  },
+  "harness_call": "evaluate() computes expected outputs from the reference solution, then calls check_correctness(dataset, id, problem, solution, expected, base_only=False, fast_check=True). A task passes when both the base and the plus status are 'pass'.",
+  "preprocessing": "The adapter runs the official evalplus.sanitize first, as EvalPlus's own generation step does and docs/cli.md recommends. It keeps only the code the target function needs. evaluate() does not run it, so a sample file that skips it is scored as is.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off.",
+  "notes": [
+    "EVALPLUS_MAX_MEMORY_BYTES=-1 is set, a documented option. Without it macOS refuses the memory limit and every answer, right or wrong, is reported as a timeout. Findings that depend on memory should be repeated on Linux.",
+    "evalplus/eval/__init__.py has written-in special cases for a few MBPP tasks (164, 295, 558, 581 and two lists). None of the five tasks here is 164, 295, 558 or 581, but Mbpp/2 and Mbpp/7 are on the list whose results are compared as sets.",
+    "Expected outputs are computed for the one task instead of all 378, and cached in study/.cache.",
+    "Runs the submitted code. docs/execution.md describes the limits it applies."
+  ]
+}

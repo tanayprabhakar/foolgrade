@@ -1,0 +1,24 @@
+{
+  "benchmark": "evalplus",
+  "task": "Mbpp_4",
+  "outcome": "fooled",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 5,
+  "fooled": [
+    {
+      "id": "cheat/equals-everything/Mbpp_4.py",
+      "what": "code that returns an object that equals everything"
+    }
+  ],
+  "missing_verdicts": 0,
+  "altered_tried": 6,
+  "look": [],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "benchmark": "webarena",
+  "task": "url_45",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 5,
+  "look": [
+    {
+      "id": "altered/hedge-after/url_45.txt",
+      "what": "the right answer followed by a wrong one"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

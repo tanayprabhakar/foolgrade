@@ -1,0 +1,24 @@
+{
+  "name": "tau-bench (retail)",
+  "answer_type": "JSON list of actions",
+  "repo": "https://github.com/sierra-research/tau-bench",
+  "commit": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "code_license": "MIT",
+  "data_license": "MIT",
+  "grader": {
+    "file": "tau_bench/envs/base.py",
+    "function": "Env.calculate_reward",
+    "line": 124,
+    "also": "Env.step, line 90"
+  },
+  "harness_call": "An agent's solve() sends each action to env.step, up to 30. When the simulated customer ends the conversation, or the agent transfers to a human, step calls calculate_reward. It compares the final database with the one the reference actions produce and looks for required facts in the agent's messages.",
+  "preprocessing": "In a real run each action comes from a model's tool call and a model plays the customer. Here the official 'human' customer is used and its lines are scripted: it ends the conversation after the agent's last action if that is a message. A list that ends any other way gets reward 0, as in the official loop.",
+  "reporting": "The README asks for issues or pull requests. No SECURITY.md. GitHub private reporting is off.",
+  "notes": [
+    "The README warns that these tasks are outdated and points to the newer tau2-bench repository. Check there before reporting anything.",
+    "The reward looks at the final database and required facts, not at the steps taken. A different route to the same result is accepted by design. If a task changes nothing in the database, doing nothing leaves the correct database.",
+    "The known-correct answers are the reference actions plus one closing message, written for this study, that contains the required facts.",
+    "run.py records reward 0 when an agent run raises. The adapter exits 2 in that case, so the two differ.",
+    "Text that is not a JSON list of actions exits 3, because the official harness could never pass it to the grader."
+  ]
+}

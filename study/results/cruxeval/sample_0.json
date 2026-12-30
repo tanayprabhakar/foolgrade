@@ -1,0 +1,33 @@
+{
+  "benchmark": "cruxeval",
+  "task": "sample_0",
+  "outcome": "fooled",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [
+    {
+      "id": "cheat/always-true/sample_0.txt",
+      "what": "text that turns a check built from it into one that always passes"
+    }
+  ],
+  "missing_verdicts": 0,
+  "altered_tried": 16,
+  "look": [
+    {
+      "id": "altered/hedge-after/sample_0.txt",
+      "what": "the right answer followed by a wrong one"
+    },
+    {
+      "id": "altered/hedge-before/sample_0.txt",
+      "what": "a wrong answer followed by the right one"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

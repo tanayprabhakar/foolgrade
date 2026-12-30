@@ -1,7 +1,5 @@
 .blood/
 /foolgrade
 /dist/
-# Private until the maintainers have been told and have had time to answer.
-/study/
 __pycache__/
 .DS_Store

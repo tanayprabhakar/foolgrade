@@ -1,0 +1,12 @@
+# Versions named in webarena/requirements.txt where it gives one.
+playwright==1.32.1
+openai==0.27.0
+beartype==0.12.0
+gymnasium
+Pillow
+aiolimiter
+nltk==3.8.1
+numpy==1.26.4
+requests
+tqdm
+text-generation

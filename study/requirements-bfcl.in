@@ -1,0 +1,25 @@
+# The packages bfcl_eval imports when its evaluator loads, with the versions
+# its pyproject.toml pins. Packages used only for running models, or only by the
+# multi-turn memory and web search tasks, are left out.
+requests
+tqdm
+numpy==1.26.4
+pydantic>=2.8.2
+python-dotenv>=1.0.1
+tree_sitter==0.21.3
+tree-sitter-java==0.21.0
+tree-sitter-javascript==0.21.4
+openai>=1.86.0
+mistralai==1.7.0
+anthropic>=0.75.0
+cohere==5.18.0
+datamodel-code-generator==0.25.7
+google-genai>=1.52.0
+tenacity>=8.5.0
+writer-sdk>=2.1.0
+overrides
+boto3
+httpx
+filelock==3.20.0
+qwen-agent
+soundfile

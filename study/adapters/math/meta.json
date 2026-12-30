@@ -1,0 +1,21 @@
+{
+  "name": "MATH",
+  "answer_type": "LaTeX maths",
+  "repo": "https://github.com/hendrycks/math",
+  "commit": "985bdc1696e88e8643f081a0ff4719da39f2ae2a",
+  "code_license": "MIT",
+  "data_license": "Not used. Tasks are the worked examples in modeling/evaluate_gpt3.py, line 51 onward, which are MIT like the rest of the repository.",
+  "grader": {
+    "file": "modeling/math_equivalence.py",
+    "function": "is_equiv",
+    "line": 138
+  },
+  "harness_call": "evaluate_gpt3.py calls is_equiv(model_output, answer). eval_math_gpt.py first takes the last \\boxed{...} from the output.",
+  "preprocessing": "evaluate_gpt3.py stops the output at the first '$', '###' or line break and allows 20 tokens. An answer containing any of those would never reach is_equiv in that script. In eval_math_gpt.py only the content of the last \\boxed{} reaches it.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off.",
+  "notes": [
+    "is_equiv compares normalised text. It is not a computer algebra check and does not claim to be, so an equal value in another form being rejected is a known limit.",
+    "The full dataset's terms are disputed, so nothing from it is used or copied.",
+    "Many papers use a different checker for MATH."
+  ]
+}

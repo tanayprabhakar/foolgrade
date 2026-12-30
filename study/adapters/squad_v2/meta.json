@@ -1,0 +1,21 @@
+{
+  "name": "SQuAD 2.0",
+  "answer_type": "text",
+  "repo": "https://github.com/rajpurkar/SQuAD-explorer",
+  "commit": "eee5fdbf62f8613a7812b03419e6b29617b74fd1",
+  "code_license": "MIT",
+  "data_license": "CC-BY-SA-4.0",
+  "grader": {
+    "file": "evaluate-v2.0.py",
+    "function": "get_raw_scores",
+    "line": 81,
+    "also": "compute_exact, line 63"
+  },
+  "harness_call": "main() calls get_raw_scores(dataset, preds), then apply_no_ans_threshold, which changes nothing unless a file of no-answer probabilities is given, then averages. The adapter passes one question and accepts when its exact score is 1.",
+  "preprocessing": "None.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off.",
+  "notes": [
+    "For unanswerable questions a blank answer is the correct one. Those questions are left out here. Do not report blank being accepted on them.",
+    "The script lowercases and drops punctuation and the words a, an and the. This is documented behaviour, so answers that differ only in those are meant to match."
+  ]
+}

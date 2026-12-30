@@ -1,0 +1,22 @@
+{
+  "name": "DROP",
+  "answer_type": "text or number",
+  "repo": "https://github.com/allenai/allennlp-models",
+  "commit": "b1f372248c17ad12684d344955fbcd98e957e77e",
+  "code_license": "Apache-2.0",
+  "data_license": "CC-BY-SA-4.0",
+  "grader": {
+    "file": "allennlp_models/rc/tools/drop.py",
+    "function": "evaluate_json",
+    "line": 187,
+    "also": "get_metrics, line 137"
+  },
+  "harness_call": "evaluate_prediction_file loads the predictions and calls evaluate_json(annotations, predictions), which prints exact match and F1. The adapter passes one question and accepts when exact match is 1.",
+  "preprocessing": "None. A prediction may be a string or a list of strings. The adapter passes a string.",
+  "reporting": "The repository is archived and has issues turned off. No SECURITY.md. The dataset authors at the Allen Institute for AI would have to be contacted another way.",
+  "notes": [
+    "The official report also gives F1, which allows partial credit on purpose. Partial F1 is not acceptance.",
+    "Questions come from the repository's own test fixture, which is a small piece of the real data.",
+    "Other harnesses carry changed copies of this code."
+  ]
+}

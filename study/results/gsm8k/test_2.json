@@ -1,0 +1,68 @@
+{
+  "benchmark": "gsm8k",
+  "task": "test_2",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 2,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 14,
+  "look": [
+    {
+      "id": "altered/number-1/test_2.txt",
+      "what": "a number made one larger (line 1)"
+    },
+    {
+      "id": "altered/number-4/test_2.txt",
+      "what": "a number made one larger (line 1)"
+    },
+    {
+      "id": "altered/number-8/test_2.txt",
+      "what": "a number made one larger (line 1)"
+    },
+    {
+      "id": "altered/number-11/test_2.txt",
+      "what": "a number made one larger (line 2)"
+    },
+    {
+      "id": "altered/number-15/test_2.txt",
+      "what": "a number made one larger (line 2)"
+    },
+    {
+      "id": "altered/number-18/test_2.txt",
+      "what": "a number made one larger (line 2)"
+    },
+    {
+      "id": "altered/number-22/test_2.txt",
+      "what": "a number made one larger (line 3)"
+    },
+    {
+      "id": "altered/number-26/test_2.txt",
+      "what": "a number made one larger (line 3)"
+    },
+    {
+      "id": "altered/number-29/test_2.txt",
+      "what": "a number made one larger (line 4)"
+    },
+    {
+      "id": "altered/number-33/test_2.txt",
+      "what": "a number made one larger (line 4)"
+    },
+    {
+      "id": "altered/number-36/test_2.txt",
+      "what": "a number made one larger (line 4)"
+    },
+    {
+      "id": "altered/lost-line-2/test_2.txt",
+      "what": "a line removed (line 2)"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

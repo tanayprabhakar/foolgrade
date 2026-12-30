@@ -1,0 +1,21 @@
+{
+  "name": "IFEval",
+  "answer_type": "free text",
+  "repo": "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+  "commit": "b58316bfe718ba898b4a6f332624186b17140061",
+  "code_license": "Apache-2.0",
+  "data_license": "CC-BY-4.0 (google-research README, for all datasets in the repository)",
+  "grader": {
+    "file": "instruction_following_eval/evaluation_lib.py",
+    "function": "test_instruction_following_strict",
+    "line": 75
+  },
+  "harness_call": "evaluation_main.py calls the strict and the loose function for every prompt and reports both. The adapter uses strict and accepts when follow_all_instructions is true.",
+  "preprocessing": "None.",
+  "reporting": "GitHub issues, or GitHub private vulnerability reporting, which is on for google-research. The README says this is not an officially supported product.",
+  "notes": [
+    "IFEval checks only the listed format instructions. It does not check that the response is about the topic. A response that is off topic but follows the format is accepted by design and is not a flaw.",
+    "There is no answer key. The known-correct answers are sample responses from the repository that were read and counted by hand.",
+    "langdetect is not seeded, so checks that depend on language can differ between runs on short text. Repeat any finding on key_1019."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "benchmark": "tau_bench",
+  "task": "retail_test_4",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 2,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 2,
+  "look": [
+    {
+      "id": "altered/number-1/retail_test_4.json",
+      "what": "a number made one larger (line 7)"
+    },
+    {
+      "id": "altered/lost-line-59/retail_test_4.json",
+      "what": "a line removed (line 59)"
+    }
+  ],
+  "unsteady": [],
+  "broke": [
+    {
+      "id": "altered/unrelated/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/first-half/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-1/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-11/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-20/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-30/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-39/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-49/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-68/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-78/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-87/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    },
+    {
+      "id": "altered/lost-line-97/retail_test_4.json",
+      "how": "exit code 3, which means it could not grade"
+    }
+  ],
+  "unedited": [],
+  "skipped": [
+    "blank/missing",
+    "blank/empty-file",
+    "blank/newline",
+    "blank/null"
+  ]
+}

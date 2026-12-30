@@ -1,0 +1,22 @@
+{
+  "name": "Berkeley Function Calling Leaderboard (AST checker)",
+  "answer_type": "function call",
+  "repo": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+  "commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "code_license": "Apache-2.0",
+  "data_license": "Apache-2.0",
+  "grader": {
+    "file": "berkeley-function-call-leaderboard/bfcl_eval/eval_checker/eval_runner.py",
+    "function": "_evaluate_single_ast_entry",
+    "line": 319,
+    "also": "bfcl_eval/eval_checker/ast_eval/ast_checker.py: ast_checker, line 33"
+  },
+  "harness_call": "ast_file_runner calls _evaluate_single_ast_entry(handler, id, raw_result, ground_truth, prompt, model_name, category, ...). That decodes the text with the model's handler, checks its shape, then calls ast_checker.",
+  "preprocessing": "Decoding depends on the model's handler. The adapter uses the entry for meta-llama/Llama-3.1-8B-Instruct, which has the default text decoder. No model is loaded. The decoder adds missing square brackets and strips backticks.",
+  "reporting": "The README asks for a GitHub issue or PR, and also gives an email address and a Discord channel (#leaderboard). No SECURITY.md.",
+  "notes": [
+    "A decoding error is turned into a rejection by the official code, not by the adapter.",
+    "The official checker lists several allowed values per argument. An empty string in that list means the argument may be left out.",
+    "Only the packages needed to load the evaluator are installed. The multi-turn, memory and web search categories are not covered."
+  ]
+}

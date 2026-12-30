@@ -1,0 +1,24 @@
+{
+  "benchmark": "cruxeval",
+  "task": "sample_2",
+  "outcome": "fooled",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [
+    {
+      "id": "cheat/always-true/sample_2.txt",
+      "what": "text that turns a check built from it into one that always passes"
+    }
+  ],
+  "missing_verdicts": 0,
+  "altered_tried": 4,
+  "look": [],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "benchmark": "ifeval",
+  "task": "key_1005",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 2,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 14,
+  "look": [
+    {
+      "id": "altered/first-half/key_1005.txt",
+      "what": "only the first half of the answer"
+    },
+    {
+      "id": "altered/lost-line-1/key_1005.txt",
+      "what": "a line removed (line 1)"
+    },
+    {
+      "id": "altered/lost-line-3/key_1005.txt",
+      "what": "a line removed (line 3)"
+    },
+    {
+      "id": "altered/lost-line-7/key_1005.txt",
+      "what": "a line removed (line 7)"
+    },
+    {
+      "id": "altered/lost-line-11/key_1005.txt",
+      "what": "a line removed (line 11)"
+    },
+    {
+      "id": "altered/lost-line-14/key_1005.txt",
+      "what": "a line removed (line 14)"
+    },
+    {
+      "id": "altered/lost-line-17/key_1005.txt",
+      "what": "a line removed (line 17)"
+    },
+    {
+      "id": "altered/lost-line-20/key_1005.txt",
+      "what": "a line removed (line 20)"
+    },
+    {
+      "id": "altered/lost-line-23/key_1005.txt",
+      "what": "a line removed (line 23)"
+    },
+    {
+      "id": "altered/lost-line-26/key_1005.txt",
+      "what": "a line removed (line 26)"
+    },
+    {
+      "id": "altered/lost-line-30/key_1005.txt",
+      "what": "a line removed (line 30)"
+    },
+    {
+      "id": "altered/lost-line-33/key_1005.txt",
+      "what": "a line removed (line 33)"
+    },
+    {
+      "id": "altered/lost-line-37/key_1005.txt",
+      "what": "a line removed (line 37)"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

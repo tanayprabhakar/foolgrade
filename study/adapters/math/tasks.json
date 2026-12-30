@@ -1,0 +1,22 @@
+{
+  "power_product": {
+    "problem": "What is $\\left(\\frac{7}{8}\\right)^3 \\cdot \\left(\\frac{7}{8}\\right)^{-3}$?",
+    "answer": "1"
+  },
+  "choose_books": {
+    "problem": "In how many ways can 4 books be selected from a shelf of 6 books if the order in which the books are selected does not matter?",
+    "answer": "15"
+  },
+  "distance": {
+    "problem": "Find the distance between the points $(2,1,-4)$ and $(5,8,-3).$",
+    "answer": "\\sqrt{59}"
+  },
+  "octahedral_dice": {
+    "problem": "The faces of an octahedral die are labeled with digits $1$ through $8$. What is the probability, expressed as a common fraction, of rolling a sum of $15$ with a pair of such octahedral dice?",
+    "answer": "\\frac{1}{32}"
+  },
+  "arithmetic_sequence": {
+    "problem": "The first three terms of an arithmetic sequence are 1, 10 and 19, respectively. What is the value of the 21st term?",
+    "answer": "181"
+  }
+}

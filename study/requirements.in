@@ -1,0 +1,24 @@
+# Shared by every adapter except BFCL and WebArena, whose pins conflict with these.
+numpy>=2
+scipy
+tqdm
+fire
+# IFEval
+absl-py
+langdetect
+nltk==3.8.1
+immutabledict
+# EvalPlus
+appdirs
+tempdir
+wget
+multipledispatch
+termcolor
+rich
+psutil
+datasets
+tree_sitter>=0.22.0
+tree-sitter-python
+# tau-bench
+litellm
+pydantic

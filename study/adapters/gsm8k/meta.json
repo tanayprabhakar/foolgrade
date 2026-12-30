@@ -1,0 +1,20 @@
+{
+  "name": "GSM8K",
+  "answer_type": "number in text",
+  "repo": "https://github.com/openai/grade-school-math",
+  "commit": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "code_license": "MIT",
+  "data_license": "MIT",
+  "grader": {
+    "file": "grade_school_math/dataset.py",
+    "function": "is_correct",
+    "line": 38
+  },
+  "harness_call": "is_correct(model_completion, example). The README points to this function for extracting and checking the answer.",
+  "preprocessing": "None before the call. The function itself reads the number after '####'.",
+  "reporting": "The repository is archived and read-only, so issues cannot be opened. No SECURITY.md.",
+  "notes": [
+    "dataset.py imports torch for an unrelated training class. An empty stand-in module is used for torch; the scoring function does not touch it.",
+    "Many papers score GSM8K with other code, such as lm-evaluation-harness. A result here says nothing about those."
+  ]
+}

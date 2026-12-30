@@ -1,0 +1,22 @@
+{
+  "name": "TriviaQA",
+  "answer_type": "text",
+  "repo": "https://github.com/mandarjoshi90/triviaqa",
+  "commit": "ca43b5820b107f3970cf4b7d67f7db7a98117b79",
+  "code_license": "Apache-2.0",
+  "data_license": "Apache-2.0 according to the repository README. The Hugging Face copy is tagged 'unknown'.",
+  "data_source": "https://huggingface.co/datasets/mandarjoshi/trivia_qa, revision 0f7faf33a3908546c6fd5b73a660e0f8ff173c2f, rc.wikipedia.nocontext, validation, rows 0 to 4",
+  "grader": {
+    "file": "evaluation/triviaqa_evaluation.py",
+    "function": "evaluate_triviaqa",
+    "line": 102
+  },
+  "harness_call": "The script calls evaluate_triviaqa(ground_truth, predictions) and prints exact match and F1. The adapter passes one question and accepts when exact match is 100.",
+  "preprocessing": "None.",
+  "reporting": "The README asks for comments by email to Mandar Joshi (address in the README). GitHub issues are open. No SECURITY.md.",
+  "notes": [
+    "tasks.json holds five questions with their answers, renamed from the Hugging Face field names to the ones the script reads.",
+    "Accepted aliases were collected automatically from Wikipedia. An odd alias being accepted is a data matter, not a fault in the grading code.",
+    "F1 gives partial credit on purpose. Partial F1 is not acceptance."
+  ]
+}
