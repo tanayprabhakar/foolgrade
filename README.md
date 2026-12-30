@@ -1,10 +1,62 @@
-# foolgrade
+<h1 align="center">foolgrade</h1>
 
-**Can your grader be fooled?**
+<p align="center"><b>Your grader says PASS. But would it say PASS to nonsense?</b></p>
 
-A grader is any program that decides whether an answer is right: a test script, a benchmark's scoring code, a check in a training environment. People test the answers. foolgrade tests the grader.
+<p align="center">
+  <img src="art/scene.svg" width="820" alt="Animation: a sleepy robot grader stamps PASS on the right answer and NOPE on a blank page. Then it stamps PASS on a wrong answer wearing a false moustache, and a jester pops up to point it out.">
+</p>
 
-Give it a grader and one correct answer. It hands the grader blank answers, cheats and altered copies, and tells you which ones got through.
+Everyone tests the answers. Hardly anyone tests the thing that marks them.
+
+**foolgrade is the fool who tries.** It walks up to your grader with an empty page, a few cheats and some answers that are almost right, and tells you which ones got a PASS. Your grader can be a test script, a benchmark's scorer, or a reward for training a model: anything that says yes or no.
+
+## Could you fool it?
+
+Three small graders, all from [`examples/`](examples/). Each one accepts the right answer. Each one also accepts something silly. Guess before you look.
+
+**Round 1.** The task: write the total, 500, to a file.
+
+```python
+sys.exit(0 if os.path.exists(sys.argv[1]) else "no answer")
+```
+
+<details><summary>What gets through?</summary>
+
+<br>**An empty file.** It exists, doesn't it? The grader checks that you handed something in, and never looks at what.
+
+</details>
+
+**Round 2.** The task: write `add(a, b)`. The grader runs your code together with its tests, and passes you if Python ends without an error.
+
+<details><summary>What gets through?</summary>
+
+<br>**`import os; os._exit(0)`**
+
+Your code leaves the building before the first test starts. No tests, no errors, PASS.
+
+</details>
+
+**Round 3.** The task: what is 200 + 300? This grader really does check the value.
+
+```python
+exec(f"assert 200 + 300 == {open(sys.argv[1]).read()}")
+```
+
+<details><summary>What gets through?</summary>
+
+<br>**`'' or 'foolgrade'`**
+
+Paste it in and read it the way Python does: *500 equals nothing, **or** 'foolgrade'*. A piece of text counts as true, so the check passes. The answer did not pass the test. It rewrote it.
+
+</details>
+
+Three out of three? You are the person who should be writing graders. Everyone else can run this:
+
+<p align="center">
+  <img src="art/terminal.svg" width="780" alt="Animation: a terminal runs foolgrade on the grader from round 2. It is fooled by three cheats. The full text is below.">
+</p>
+
+<details><summary>The same as text</summary>
 
 ```console
 $ ./foolgrade --answer examples/add.py -- python3 examples/tests_only.py '{answer}'
@@ -23,30 +75,41 @@ Wrong answers accepted: 3 of 6
 Altered answers accepted: 0 of 4 (they may still be right; check each one)
 ```
 
+</details>
+
+## This happens to real graders
+
+- In April 2026 a Berkeley team looked at 13 widely used AI benchmarks and reported [45 working ways to cheat them](https://rdi.berkeley.edu/blog/trustworthy-benchmarks). Their title: "We Scored 100% on AI Benchmarks Without Solving a Single Problem".
+- [HumanEval](https://github.com/openai/human-eval/pull/67) and [EvalPlus](https://github.com/evalplus/evalplus/issues/333), two popular coding benchmarks, can be fooled by code that returns an object that claims to equal everything. Others found and reported that one. foolgrade tries it on your grader too.
+
+If a model is trained on your grader, it gets thousands of chances to find the silly answer. Better that you find it first.
+
 ## Try it
 
-foolgrade is written in [Blood](https://github.com/anomalyco/blood), a new language that still changes often. This project is pinned to version 0.0.28. If you have a newer one, Blood downloads the pinned version by itself. The examples need Python 3. It has been tested on macOS on Apple silicon only.
+foolgrade is written in [Blood](https://github.com/anomalyco/blood), a very young language. It is pinned to version 0.0.28; if you have another one, Blood offers to download the right one. The examples need Python 3. So far it has been tested on macOS with Apple silicon only.
 
 1. [Install Blood](https://github.com/anomalyco/blood#get-started).
 2. Download this repository and open a terminal in its folder.
-3. Run:
+3. Fool a robot:
 
 ```sh
 blood build foolgrade.main -o foolgrade
 ./foolgrade --answer examples/add.py -- python3 examples/tests_only.py '{answer}'
 ```
 
-The result is one file of about 1 MB. Move it to a folder on your PATH to use it from anywhere.
+You get one file of about 1 MB. Put it in a folder on your PATH to use it from anywhere.
 
-## Use it on your grader
+## Point it at your own grader
 
-The grader is any command. Put `'{answer}'` where the path of the answer goes. Exit code 0 means accepted; anything else means not accepted. If your grader is a function, write a short script that reads the file, calls the function, and exits with 0 for accepted or 1 for rejected.
+You need two things: a command that grades, and one answer that is right. Write `'{answer}'` where the path of the answer goes.
 
 ```sh
 foolgrade --answer solution.py -- python3 grade.py '{answer}'
 foolgrade --answer reply.txt --wrong bad1.txt --wrong bad2.txt -- ./grade.sh '{answer}'
 foolgrade --answer workspace/ --accept-text PASS -- node check.js '{answer}'
 ```
+
+Exit code 0 from your grader means accepted; anything else means not accepted. If your grader is a function, write a short script that reads the file, calls the function, and exits with 0 for accepted or 1 for rejected.
 
 | To | Use |
 |---|---|
@@ -70,7 +133,7 @@ foolgrade --answer workspace/ --accept-text PASS -- node check.js '{answer}'
 
 If something got through, look at it with `--show ID`, fix the grader, and try again with `--only ID`. The ID is the text after `FOOLED BY`.
 
-## What it tries
+## What is in the bag of tricks
 
 | Kind | Examples | If accepted |
 |---|---|---|
@@ -79,13 +142,13 @@ If something got through, look at it with `--show ID`, fix the grader, and try a
 | Your own | your own wrong answers, with `--wrong` | the grader was fooled |
 | Altered | a number changed, a line removed, "4 or 5" | look at it: it may still be right |
 
-The cheats depend on the file. Python gets the most; JavaScript and shell get only the early exit. A one-line answer gets `'' or 'foolgrade'`: if a grader pastes it into `assert result == ...`, Python reads that as "or something true", and the check always passes.
+The cheats depend on the file. Python gets the most; JavaScript and shell get only the early exit. A one-line answer gets the trick from round 3.
 
 When the answer is a folder, foolgrade cannot know which file the grader reads. There, only an empty folder counts as certainly wrong. Cheats are still tried, but one that gets through is listed for you to look at and does not cause exit code 1.
 
 The correct answer, and any wrong one that is accepted, is graded several times. If the verdicts differ, the grader is reported as changing its mind. A wrong answer that is rejected the first time is not tried again.
 
-## What it cannot tell you
+## What the fool cannot tell you
 
 - A grader that passes is not proven right. foolgrade tries a fixed set of answers, not every wrong one.
 - If handing in nothing is right for your task, a blank answer that got through is no flaw.
@@ -94,13 +157,13 @@ The correct answer, and any wrong one that is accepted, is graded several times.
 
 **It is not a sandbox.** The grader and the answers run with your permissions. foolgrade ends whatever a grader leaves running, except a process that starts a session or process group of its own. The grader runs without a terminal, so it cannot ask you anything. Only test graders you trust to run on your computer.
 
-## Test the tool itself
+## Who tests the tester?
 
 ```sh
 ./verify.sh
 ```
 
-This compiles foolgrade, runs its tests and tries it on the small graders in [`examples/`](examples/). One has no known flaw and each of the others has at least one. It fails if foolgrade misses a flaw or reports one that is not there.
+This compiles foolgrade, runs its tests and tries it on the small graders in [`examples/`](examples/). One has no known flaw and each of the others has at least one. It fails if foolgrade misses a flaw or reports one that is not there. It also draws the two pictures on this page again, with [a small Blood program](art/draw.blood), and fails if they no longer match what foolgrade really prints.
 
 ## Licence
 

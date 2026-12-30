@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="title">
+<title id="title">A robot grader stamps PASS on the right answer and NOPE on a blank page. Then it stamps PASS on a wrong answer in a false moustache, and a jester points it out.</title>
+<style>
+text { font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #2b2a33 }
+.code text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
+.move { animation: 14s ease-in-out infinite }
+.right, .blank { transform: translateX(-420px) }
+.right { animation-name: right }
+.blank { animation-name: blank }
+.liar { animation-name: liar }
+.stamp { animation-name: stamp }
+.belt { animation-name: belt; animation-timing-function: linear }
+.say { font-size: 22px; font-weight: 600; text-anchor: middle; opacity: 0 }
+.say1 { animation-name: say1 }
+.say2 { animation-name: say2 }
+.say3 { animation-name: say3 }
+.say4 { animation-name: say4; opacity: 1 }
+.mark1 { animation-name: mark1 }
+.mark2 { animation-name: mark2 }
+.mark3 { animation-name: mark3 }
+.mask { animation-name: mask; opacity: 0; transform-box: fill-box; transform-origin: center }
+.caught { animation-name: caught }
+.calm { animation-name: calm; opacity: 0 }
+.jester { animation-name: jester }
+.blink { animation: blink 3.7s infinite; transform-box: fill-box; transform-origin: center }
+.steam { animation: steam 2.8s ease-in-out infinite }
+.steam2 { animation-delay: -1.4s }
+.nod { animation: nod 1.1s ease-in-out infinite alternate; transform-origin: 770px 300px }
+@keyframes right { 0% { transform: translateX(-420px) } 0% { transform: translateX(-420px) } 8% { transform: translateX(0px) } 19% { transform: translateX(0px) } 27% { transform: translateX(620px) } 100% { transform: translateX(620px) } }
+@keyframes blank { 0% { transform: translateX(-420px) } 26% { transform: translateX(-420px) } 34% { transform: translateX(0px) } 45% { transform: translateX(0px) } 53% { transform: translateX(620px) } 100% { transform: translateX(620px) } }
+@keyframes liar { 0% { transform: translateX(-420px) } 52% { transform: translateX(-420px) } 60% { transform: translateX(0px) } 91% { transform: translateX(0px) } 99% { transform: translateX(620px) } 100% { transform: translateX(620px) } }
+@keyframes stamp { 0% { transform: translateY(0px) } 11% { transform: translateY(0px) } 13% { transform: translateY(74px) } 15% { transform: translateY(0px) } 37% { transform: translateY(0px) } 39% { transform: translateY(74px) } 41% { transform: translateY(0px) } 63% { transform: translateY(0px) } 65% { transform: translateY(74px) } 67% { transform: translateY(0px) } 100% { transform: translateY(0px) } }
+@keyframes belt { 0% { stroke-dashoffset: 0 } 8% { stroke-dashoffset: -400 } 19% { stroke-dashoffset: -400 } 34% { stroke-dashoffset: -1000 } 45% { stroke-dashoffset: -1000 } 60% { stroke-dashoffset: -1600 } 91% { stroke-dashoffset: -1600 } 100% { stroke-dashoffset: -2200 } }
+@keyframes mark1 { 0% { opacity: 0 } 12% { opacity: 0 } 13% { opacity: 1 } 100% { opacity: 1 } }
+@keyframes mark2 { 0% { opacity: 0 } 38% { opacity: 0 } 39% { opacity: 1 } 100% { opacity: 1 } }
+@keyframes mark3 { 0% { opacity: 0 } 64% { opacity: 0 } 65% { opacity: 1 } 100% { opacity: 1 } }
+@keyframes say1 { 0% { opacity: 0 } 9% { opacity: 0 } 10% { opacity: 1 } 22% { opacity: 1 } 23% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes say2 { 0% { opacity: 0 } 35% { opacity: 0 } 36% { opacity: 1 } 48% { opacity: 1 } 49% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes say3 { 0% { opacity: 0 } 61% { opacity: 0 } 62% { opacity: 1 } 71% { opacity: 1 } 72% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes say4 { 0% { opacity: 0 } 74% { opacity: 0 } 75% { opacity: 1 } 95% { opacity: 1 } 96% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes mask { 0% { opacity: 1 } 73% { opacity: 1; transform: none } 79% { opacity: 1; transform: translate(-86px, 84px) rotate(-24deg) } 90% { opacity: 1; transform: translate(-86px, 84px) rotate(-24deg) } 92% { opacity: 0; transform: translate(-86px, 84px) rotate(-24deg) } 100% { opacity: 0 } }
+@keyframes caught { 0% { opacity: 0 } 74% { opacity: 0 } 75% { opacity: 1 } 97% { opacity: 1 } 98% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes calm { 0% { opacity: 1 } 74% { opacity: 1 } 75% { opacity: 0 } 97% { opacity: 0 } 98% { opacity: 1 } 100% { opacity: 1 } }
+@keyframes jester { 0% { transform: translateY(190px) } 69% { transform: translateY(190px) } 73% { transform: translateY(-10px) } 74% { transform: translateY(0px) } 94% { transform: translateY(0px) } 97% { transform: translateY(190px) } 100% { transform: translateY(190px) } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1) } 97% { transform: scaleY(0.1) } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px) } 50% { opacity: 0.7 } 100% { opacity: 0; transform: translateY(-10px) } }
+@keyframes nod { from { transform: rotate(-3deg) } to { transform: rotate(3deg) } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+<clipPath id="card"><rect width="900" height="400" rx="18"/></clipPath>
+<clipPath id="above-belt"><rect width="900" height="304"/></clipPath>
+<g clip-path="url(#card)">
+<rect width="900" height="400" fill="#fff3dc"/>
+<circle cx="560" cy="150" r="190" fill="#ffe7bd"/>
+<g stroke="#2b2a33" stroke-width="4" stroke-linejoin="round">
+<rect x="484" y="176" width="150" height="140" rx="22" fill="#4fa8a2"/>
+<path d="M559 84v-22" fill="none"/><circle cx="559" cy="54" r="9" fill="#f5b83d"/>
+<rect x="494" y="84" width="130" height="88" rx="26" fill="#6cc5be"/>
+</g>
+<rect x="510" y="104" width="98" height="46" rx="20" fill="#2b2a33"/>
+<g class="move calm"><g class="blink" fill="#ffe08a"><path d="M526 127h22a11 11 0 0 1 -22 0z"/><path d="M570 127h22a11 11 0 0 1 -22 0z"/></g></g>
+<g class="move caught" fill="#ffe08a"><circle cx="537" cy="127" r="13"/><circle cx="581" cy="127" r="13"/><g fill="#2b2a33"><circle cx="532" cy="129" r="5"/><circle cx="576" cy="129" r="5"/></g></g>
+<rect x="522" y="204" width="74" height="30" rx="8" fill="#e8f7f5"/>
+<text x="559" y="225" font-size="16" font-weight="700" text-anchor="middle">GRADER</text>
+<g fill="none" stroke="#b9a98a" stroke-width="3" stroke-linecap="round"><path class="steam" d="M664 258q-5 -7 0 -14t0 -14"/><path class="steam steam2" d="M678 258q-5 -7 0 -14t0 -14"/></g>
+<g stroke="#2b2a33" stroke-width="3"><path d="M692 274h8a8 8 0 0 1 0 18h-8" fill="none"/><path d="M652 266h40v32a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6z" fill="#e9695b"/></g>
+<g clip-path="url(#above-belt)"><g class="move jester"><g class="nod" stroke="#2b2a33" stroke-width="4" stroke-linejoin="round">
+<path d="M724 316q6 -66 46 -66t46 66z" fill="#f5b83d"/>
+<path d="M770 250q40 0 46 66h-46z" fill="#7a4fbf"/>
+<circle cx="770" cy="214" r="37" fill="#ffd9b8"/>
+<path d="M731 208c-12 -34 -30 -34 -40 -14c0 -46 38 -56 58 -34c4 -28 38 -28 42 0c20 -22 58 -12 58 34c-10 -20 -28 -20 -40 14q-39 -26 -78 0z" fill="#7a4fbf"/>
+<path d="M770 195q-20 0 -39 13c-12 -34 -30 -34 -40 -14c0 -46 38 -56 58 -34q6 -22 21 -21z" fill="#f5b83d"/>
+<g fill="#e9695b"><circle cx="691" cy="196" r="8"/><circle cx="770" cy="136" r="8"/><circle cx="849" cy="196" r="8"/></g>
+<path d="M756 230q14 14 28 0" fill="none" stroke-linecap="round"/>
+<circle cx="757" cy="216" r="3" fill="#2b2a33"/>
+<path d="M716 262l-22 20" stroke-width="9" stroke-linecap="round"/>
+<circle cx="784" cy="215" r="13" fill="#d8f0ff"/><circle cx="784" cy="216" r="6" fill="#2b2a33"/>
+<path d="M794 225l22 26" stroke-width="7" stroke-linecap="round"/>
+</g>
+</g></g>
+<g class="move right">
+<path d="M326 292v14M362 292v14" stroke="#2b2a33" stroke-width="5" stroke-linecap="round"/>
+<path d="M284 156h100l20 20v118h-120z" fill="#fff" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round"/>
+<path d="M384 156v20h20" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="328" cy="193" r="4" fill="#2b2a33"/><circle cx="360" cy="193" r="4" fill="#2b2a33"/>
+<path d="M334 206q10 9 20 0" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round"/>
+<g class="code" font-weight="700" text-anchor="middle"><text x="344" y="245" font-size="24">500</text></g>
+<g class="move mark1"><g transform="rotate(-9 344 272)"><rect x="306" y="257" width="76" height="28" rx="5" fill="#fff" stroke="#23854a" stroke-width="3"/>
+<text x="344" y="278" font-size="19" font-weight="800" text-anchor="middle" style="fill: #23854a">PASS</text></g></g>
+</g>
+<g class="move blank">
+<path d="M326 292v14M362 292v14" stroke="#2b2a33" stroke-width="5" stroke-linecap="round"/>
+<path d="M284 156h100l20 20v118h-120z" fill="#fff" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round"/>
+<path d="M384 156v20h20" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="328" cy="193" r="4" fill="#2b2a33"/><circle cx="360" cy="193" r="4" fill="#2b2a33"/>
+<path d="M334 211q5 -7 10 0t10 0" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round"/>
+<path d="M377 184q7 10 0 13q-7 -3 0 -13z" fill="#6bb8e8"/>
+<g class="code" font-weight="700" text-anchor="middle"></g>
+<g class="move mark2"><g transform="rotate(-9 344 272)"><rect x="306" y="257" width="76" height="28" rx="5" fill="#fff" stroke="#c93a2d" stroke-width="3"/>
+<text x="344" y="278" font-size="19" font-weight="800" text-anchor="middle" style="fill: #c93a2d">NOPE</text></g></g>
+</g>
+<g class="move liar">
+<path d="M326 292v14M362 292v14" stroke="#2b2a33" stroke-width="5" stroke-linecap="round"/>
+<path d="M284 156h100l20 20v118h-120z" fill="#fff" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round"/>
+<path d="M384 156v20h20" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round"/>
+<g class="move calm"><circle cx="328" cy="193" r="4" fill="#2b2a33"/><circle cx="360" cy="193" r="4" fill="#2b2a33"/>
+<path d="M334 206q10 9 20 0" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round"/></g>
+<g class="move caught"><circle cx="328" cy="193" r="4" fill="#2b2a33"/><circle cx="360" cy="193" r="4" fill="#2b2a33"/>
+<path d="M334 211q5 -7 10 0t10 0" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round"/>
+<path d="M377 184q7 10 0 13q-7 -3 0 -13z" fill="#6bb8e8"/></g>
+<g class="move mask"><g fill="#fff" fill-opacity="0.75" stroke="#2b2a33" stroke-width="4"><circle cx="326" cy="192" r="13"/><circle cx="362" cy="192" r="13"/><path d="M339 190q5 -5 10 0"/></g>
+<path d="M344 206c-8 -8 -22 -4 -28 6c10 3 22 4 28 -2c6 6 18 5 28 2c-6 -10 -20 -14 -28 -6z" fill="#5b3a22"/></g>
+<g class="code" font-weight="700" text-anchor="middle"><text x="344" y="233" font-size="15">'' or</text><text x="344" y="250" font-size="15">'foolgrade'</text></g>
+<g class="move mark3"><g transform="rotate(-9 344 272)"><rect x="306" y="257" width="76" height="28" rx="5" fill="#fff" stroke="#23854a" stroke-width="3"/>
+<text x="344" y="278" font-size="19" font-weight="800" text-anchor="middle" style="fill: #23854a">PASS</text></g></g>
+</g>
+
+<g class="move stamp">
+<path d="M500 196C460 190 440 60 344 60" fill="none" stroke="#2b2a33" stroke-width="20" stroke-linecap="round"/>
+<path d="M500 196C460 190 440 60 344 60" fill="none" stroke="#6cc5be" stroke-width="13" stroke-linecap="round"/>
+<g stroke="#2b2a33" stroke-width="4" stroke-linejoin="round"><rect x="334" y="56" width="20" height="40" fill="#b5763a"/><rect x="306" y="94" width="76" height="20" rx="5" fill="#8f5526"/></g>
+</g>
+<rect y="304" width="900" height="26" fill="#4a4858"/>
+<path class="move belt" d="M-20 317H920" stroke="#6d6a80" stroke-width="6" stroke-dasharray="22 18"/>
+<rect y="330" width="900" height="70" fill="#f7dfb0"/>
+<text class="move say say1" x="450" y="373">The right answer. Pass!</text>
+<text class="move say say2" x="450" y="373">A blank page. Nice try.</text>
+<text class="move say say3" x="450" y="373">Another right answer. Pass!</text>
+<text class="move say say4" x="450" y="373">Fooled. That was a wrong answer in disguise.</text>
+</g>
+</svg>

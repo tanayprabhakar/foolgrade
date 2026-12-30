@@ -80,4 +80,20 @@ ln -s "$PWD/add.py" "$link/renamed.py"
 [ "$(../foolgrade --answer "$link/renamed.py" --list | grep -c '^cheat/.*/renamed.py$')" = 3 ] && echo 'ok   linked answer' || { echo 'FAIL linked answer'; failed=1; }
 rm "$link/renamed.py" && rmdir "$link"
 
+# The README's pictures and its text copy show what foolgrade prints today.
+cd ..
+drawn=$(mktemp -d)
+command="./foolgrade --answer examples/add.py -- python3 examples/tests_only.py '{answer}'"
+./foolgrade --answer examples/add.py -- python3 examples/tests_only.py '{answer}' > "$drawn/report" || true
+run blood run foolgrade.art.main -- scene > "$drawn/scene.svg"
+run blood run foolgrade.art.main -- terminal "$command" "$drawn/report" > "$drawn/terminal.svg"
+for picture in scene terminal; do
+    cmp -s "$drawn/$picture.svg" "art/$picture.svg" && echo "ok   art/$picture.svg" || { echo "FAIL art/$picture.svg is out of date"; failed=1; }
+done
+python3 - "$drawn/report" <<'PY' && echo 'ok   README report' || { echo 'FAIL the report in README.md is out of date'; failed=1; }
+import sys
+sys.exit(open(sys.argv[1]).read() not in open("README.md").read())
+PY
+rm "$drawn/report" "$drawn/scene.svg" "$drawn/terminal.svg" && rmdir "$drawn"
+
 exit "$failed"
