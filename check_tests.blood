@@ -1,0 +1,70 @@
+namespace foolgrade
+
+fn graded(accepted: bool) -> Grading {
+    Grading { verdict: if accepted { .Accepted } else { .Rejected }, how: "test" }
+}
+
+/// Accepts exactly the correct answer.
+layer Grader.Exact: Grader {
+    fn grade(change: Change) -> Grading fails { GradeError } { graded(change is .Same) }
+}
+
+/// Accepts anything at all.
+layer Grader.Asleep: Grader {
+    fn grade(change: Change) -> Grading fails { GradeError } { graded(true) }
+}
+
+/// Accepts nothing.
+layer Grader.Harsh: Grader {
+    fn grade(change: Change) -> Grading fails { GradeError } { graded(false) }
+}
+
+/// Hangs when nothing is handed in.
+layer Grader.Stuck: Grader {
+    fn grade(change: Change) -> Grading fails { GradeError } {
+        if change is .Missing { return Grading { verdict: .Broke, how: "no verdict after 1 seconds" } }
+        graded(change is .Same)
+    }
+}
+
+fn sample() -> Vec<Probe> {
+    probes(Answer { files: [AnswerFile { path: "a.txt", content: .Text("500\n") }], folder: false }, 10)
+}
+
+test "an exact grader holds" {
+    provide { Grader.Exact } {
+        let r = check(sample(), 3)?
+        assert r.outcome() == .Held
+        assert r.certain_tried == 4
+        assert r.fooled.is_empty() && r.look.is_empty()
+    }
+}
+
+test "a grader that accepts everything is fooled by every wrong answer" {
+    provide { Grader.Asleep } {
+        let r = check(sample(), 3)?
+        assert r.outcome() == .Fooled
+        assert r.fooled.len() == r.certain_tried
+        assert r.look.len() == r.altered_tried
+        assert r.to_text().contains("--accept-text")
+    }
+}
+
+test "a grader that rejects the correct answer cannot be tested" {
+    provide { Grader.Harsh } {
+        let r = check(sample(), 3)?
+        assert r.outcome() == .Unclear
+        assert r.certain_tried == 0
+        assert r.to_text().contains("did not accept the correct answer")
+    }
+}
+
+test "no verdict on a wrong answer is neither fooled nor a pass" {
+    provide { Grader.Stuck } {
+        let r = check(sample(), 3)?
+        assert r.outcome() == .Unclear
+        assert r.certain_tried == 3
+        assert r.broke.len() == 1
+        assert r.broke[0].id == "blank/missing"
+    }
+}

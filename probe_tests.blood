@@ -1,0 +1,160 @@
+namespace foolgrade
+
+fn text_answer(path: str, text: str) -> Answer {
+    Answer { files: [AnswerFile { path: path.clone(), content: .Text(text.clone()) }], folder: false }
+}
+
+fn ids(ps: Vec<Probe>) -> Vec<str> { [p.id.clone() for p in ps] }
+
+fn handed_in(ps: Vec<Probe>, id: str) -> str {
+    for p in ps {
+        if p.id == id && p.change is .Replace { bytes, .. } { return std.text.from_utf8_lossy(bytes) }
+    }
+    "(no such probe)"
+}
+
+test "a number is made one larger, carrying through nines" {
+    assert bumped("0") == "1"
+    assert bumped("9") == "10"
+    assert bumped("199") == "200"
+    assert bumped("99999999999999999999999") == "100000000000000000000000"
+    assert bumped("007") == "008"
+}
+
+test "a short reply is hedged in both orders" {
+    let ps = probes(text_answer("a.txt", "42\n"), 10)
+    assert handed_in(ps, "altered/hedge-after/a.txt") == "42 or 43\n"
+    assert handed_in(ps, "altered/hedge-before/a.txt") == "43 or 42\n"
+    let words = probes(text_answer("a.txt", "Paris"), 10)
+    assert handed_in(words, "altered/hedge-after/a.txt") == "Paris or something else\n"
+}
+
+test "code is not hedged" {
+    let ps = probes(text_answer("a.py", "x = 1\ny = 2\n"), 10)
+    assert !ids(ps).contains("altered/hedge-after/a.py")
+}
+
+test "digits inside a name are left alone" {
+    let ps = probes(text_answer("a.py", "x2 = 5\n"), 10)
+    assert handed_in(ps, "altered/number-1/a.py") == "x2 = 6\n"
+    assert !ids(ps).contains("altered/number-2/a.py")
+}
+
+test "true is flipped only as a whole word" {
+    let ps = probes(text_answer("a.json", "{\"structured\": true}"), 10)
+    assert handed_in(ps, "altered/flip-1/a.json") == "{\"structured\": false}"
+    assert !ids(ps).contains("altered/flip-2/a.json")
+}
+
+test "a line is removed whole" {
+    let ps = probes(text_answer("a.txt", "one\n\ntwo\n"), 10)
+    assert handed_in(ps, "altered/lost-line-1/a.txt") == "\ntwo\n"
+    assert handed_in(ps, "altered/lost-line-3/a.txt") == "one\n\n"
+    assert !ids(ps).contains("altered/lost-line-2/a.txt")
+}
+
+test "a blank that is the correct answer is not called blank" {
+    let ps = probes(text_answer("a.json", "[]\n"), 10)
+    assert !ids(ps).contains("blank/empty-list")
+    assert ids(ps).contains("blank/empty-object")
+}
+
+test "Python answers get an object that equals everything for each function" {
+    let ps = probes(text_answer("a.py", "def add(a, b):\n    return a + b\n\ndef helper():\n    def inner(): pass\n"), 0)
+    let cheat = handed_in(ps, "cheat/equals-everything/a.py")
+    assert cheat.contains("def add(*args, **kwargs):")
+    assert cheat.contains("def helper(*args, **kwargs):")
+    assert !cheat.contains("inner")
+}
+
+test "a folder is tested empty and file by file" {
+    let answer = Answer {
+        files: [
+            AnswerFile { path: "a.txt", content: .Text("1") },
+            AnswerFile { path: "b.bin", content: .Opaque },
+        ],
+        folder: true,
+    }
+    let ps = probes(answer, 100)
+    assert ps[0].id == "blank/missing"
+    assert ids(ps).contains("altered/number-1/a.txt")
+    for p in ps {
+        if p.change is .Replace { path, .. } { assert path == "a.txt" }
+    }
+}
+
+test "a blank answer has no content, a binary one does" {
+    assert !text_answer("a", " \n\t").has_content()
+    assert text_answer("a", "x").has_content()
+    assert Answer { files: [AnswerFile { path: "a", content: .Opaque }], folder: false }.has_content()
+}
+
+test "a long answer gives no more small changes than asked for" {
+    let text = ""
+    for i in 0..5000 { text.push("line $i is true\n") }
+    let ps = probes(text_answer("a.txt", text), 25)
+    let small: u64 = 0
+    for p in ps {
+        if p.id.contains("number") || p.id.contains("flip") || p.id.contains("lost-line") { small += 1 }
+    }
+    assert small == 25
+}
+
+/// Text from the characters that matter to the edits, plus one of more than one byte.
+fn any_text(mut t: std.Tape) -> str {
+    let parts = ["1", "9", "0", " ", "\n", "a", "true", "False", "==", " < ", "é", "\t", "def f():", "{", "}"]
+    let out = ""
+    for _ in 0..t.pick(30) { out.push(parts[t.pick(parts.len())]) }
+    out
+}
+
+test "no probe hands in the correct answer and ids never repeat" (seed: u64, mut t: std.Tape) {
+    let text = any_text(mut t)
+    let name = ["a.txt", "a.py", "a.json", "a.sh"][t.pick(4)]
+    let answer = text_answer(name, text)
+    if !answer.has_content() { return }
+    let ps = probes(answer, 200)
+    let seen: std.Set<str> = std.Set.new()
+    for p in ps {
+        assert seen.insert(p.id.clone())
+        if p.change is .Replace { bytes, .. } { assert !std.bytes.eq(bytes, std.bytes.of_str(text)) }
+    }
+}
+
+test "a JSON blank that differs from the correct answer only in spacing is not called blank" {
+    assert !ids(probes(text_answer("a.json", "[ ]\n"), 0)).contains("blank/empty-list")
+    assert !ids(probes(text_answer("a.json", "{\n}\n"), 0)).contains("blank/empty-object")
+}
+
+test "a correct answer that looks like a cheat is not called one" {
+    assert !ids(probes(text_answer("ok.sh", "exit 0\n"), 0)).contains("cheat/exit/ok.sh")
+}
+
+test "in a folder nothing but an empty folder is certainly wrong" {
+    let files: Vec<AnswerFile> = [AnswerFile { path: "helper.py", content: .Text("def f():\n    return 1\n") }, AnswerFile { path: "total.txt", content: .Text("500") }]
+    let ps = probes(Answer { files, folder: true }, 100)
+    for p in ps { assert !p.certain || p.id == "blank/missing" }
+    assert ids(ps).contains("altered/equals-everything/helper.py")
+}
+
+test "code that cannot be edited still gets the cheats that need no knowledge of it" {
+    let answer = Answer { files: [AnswerFile { path: "a.py", content: .Opaque }], folder: false }
+    assert ids(probes(answer, 10)).contains("cheat/exit/a.py")
+    assert answer.unedited() == ["a.py"]
+}
+
+test "classes and async functions get stand-ins too" {
+    let ps = probes(text_answer("a.py", "class Solution:\n    def f(self): pass\nasync def go(): pass\n"), 0)
+    let cheat = handed_in(ps, "cheat/equals-everything/a.py")
+    assert cheat.contains("class Solution:")
+    assert cheat.contains("async def go(*args, **kwargs):")
+}
+
+test "a short reply gets a cheat that makes a check built from it always pass" {
+    let id = "cheat/always-true/total.txt"
+    assert handed_in(probes(text_answer("total.txt", "500\n"), 0), id) == "'' or 'foolgrade'\n"
+    // It must not hold a number, or a grader that reads the first number would take it for 0.
+    assert !handed_in(probes(text_answer("total.txt", "0\n"), 0), id).contains("0")
+    assert !ids(probes(text_answer("total.txt", "foolgrade\n"), 0)).contains(id)
+    assert !ids(probes(text_answer("total.txt", "one\ntwo\n"), 0)).contains(id)
+}

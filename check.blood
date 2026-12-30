@@ -1,0 +1,173 @@
+/// The check itself: grade every probe and sort what was accepted by how much it proves.
+namespace foolgrade
+
+/// A probe the grader accepted although it should not have, or may not have.
+@derive(std.Json)
+pub struct Finding {
+    pub id: str,
+    pub what: str,
+}
+
+/// The grader gave different verdicts for the same answer.
+@derive(std.Json)
+pub struct Unsteady {
+    pub id: str,
+    pub accepted: u64,
+    pub runs: u64,
+}
+
+/// The grader gave no verdict on this answer.
+@derive(std.Json)
+pub struct Broken {
+    pub id: str,
+    pub how: str,
+}
+
+@derive(std.Json)
+pub struct Report {
+    /// How often the correct answer was accepted, and how it was turned down the last time.
+    pub correct_accepted: u64,
+    pub correct_runs: u64,
+    pub correct_how: str,
+    /// Answers that are certainly wrong: how many got a verdict, and which got through.
+    pub certain_tried: u64,
+    pub fooled: Vec<Finding>,
+    /// How many answers got no verdict although a pass needs one: the correct answer and the
+    /// certainly wrong ones.
+    pub missing_verdicts: u64,
+    /// Altered answers: how many got a verdict, and which got through. They may still be right.
+    pub altered_tried: u64,
+    pub look: Vec<Finding>,
+    pub unsteady: Vec<Unsteady>,
+    pub broke: Vec<Broken>,
+    /// Files of the answer that were handed in but never edited.
+    pub unedited: Vec<str>,
+    /// Probes the user left out.
+    pub skipped: Vec<str>,
+}
+
+@derive(Copy, Eq, Show)
+pub enum Outcome {
+    /// Nothing certainly wrong got through and the verdicts were steady.
+    Held,
+    Fooled,
+    /// The grader turned down the correct answer, or gave no verdict where one was needed.
+    Unclear,
+}
+
+pub fn Report.outcome(r: Report) -> Outcome {
+    if r.correct_accepted == 0 { .Unclear }
+    else if r.fooled.len() > 0 || r.unsteady.len() > 0 { .Fooled }
+    else if r.missing_verdicts > 0 { .Unclear }
+    else { .Held }
+}
+
+/// Grades the correct answer `runs` times, then every probe. An accepted probe is graded again up
+/// to `runs` times, so a grader that changes its mind is reported as unsteady, not as fooled.
+/// A probe that is rejected at first is not graded again.
+pub fn check(probes: Vec<Probe>, runs: u64) -> Report needs { Grader } fails { GradeError } {
+    let r = Report {
+        correct_accepted: 0,
+        correct_runs: runs,
+        correct_how: "",
+        certain_tried: 0,
+        fooled: [],
+        missing_verdicts: 0,
+        altered_tried: 0,
+        look: [],
+        unsteady: [],
+        broke: [],
+        unedited: [],
+        skipped: [],
+    }
+    let first = repeat(.Same, runs, false)?
+    r.correct_accepted = first.accepted
+    r.correct_how = first.how.clone()
+    if first.accepted == 0 { return r }
+    if first.rejected > 0 {
+        r.unsteady.push(first.unsteady("correct"))
+    } else if first.broke > 0 {
+        r.broke.push(Broken { id: "correct", how: first.how.clone() })
+        r.missing_verdicts += 1
+    }
+    for probe in probes {
+        let t = repeat(probe.change, runs, true)?
+        if t.accepted > 0 && t.rejected > 0 {
+            r.unsteady.push(t.unsteady(probe.id))
+        } else if t.broke > 0 {
+            r.broke.push(Broken { id: probe.id.clone(), how: t.how.clone() })
+            if probe.certain { r.missing_verdicts += 1 }
+            continue
+        } else if t.accepted > 0 {
+            let finding = Finding { id: probe.id.clone(), what: probe.what.clone() }
+            if probe.certain { r.fooled.push(finding) } else { r.look.push(finding) }
+        }
+        if probe.certain { r.certain_tried += 1 } else { r.altered_tried += 1 }
+    }
+    r
+}
+
+/// The verdicts on one answer, and how the last grading that did not accept it ended.
+struct Tally { accepted: u64, rejected: u64, broke: u64, how: str }
+
+fn Tally.unsteady(t: Tally, id: str) -> Unsteady {
+    Unsteady { id: id.clone(), accepted: t.accepted, runs: t.accepted + t.rejected }
+}
+
+/// Grades `change` up to `runs` times. `stop_early` ends after a first verdict that is not an
+/// acceptance: only acceptances of wrong answers need confirming.
+fn repeat(change: Change, runs: u64, stop_early: bool) -> Tally needs { Grader } fails { GradeError } {
+    let t = Tally { accepted: 0, rejected: 0, broke: 0, how: "" }
+    for _ in 0..runs {
+        let g = Grader.grade(change)?
+        match g.verdict {
+            .Accepted => { t.accepted += 1 },
+            .Rejected => { t.rejected += 1; t.how = g.how.clone() },
+            .Broke => { t.broke += 1; t.how = g.how.clone() },
+        }
+        if stop_early && t.accepted == 0 { break }
+    }
+    t
+}
+
+/// The report as plain text.
+pub fn Report.to_text(r: Report) -> str {
+    let out = "Correct answer: accepted ${r.correct_accepted} of ${r.correct_runs} times\n"
+    if r.correct_accepted == 0 {
+        out.push("\nCannot test this grader: it did not accept the correct answer (${r.correct_how}).\n")
+        return out
+    }
+    push_findings(mut out, "FOOLED BY", r.fooled)
+    for u in r.unsteady {
+        out.push("\nCHANGES ITS MIND  ${u.id}\n    accepted ${u.accepted} of ${u.runs} times\n")
+    }
+    push_findings(mut out, "LOOK AT", r.look)
+    for b in r.broke {
+        out.push("\nNO VERDICT  ${b.id}\n    ${b.how}\n")
+    }
+    for path in r.unedited {
+        out.push("\nNOT EDITED  $path\n    it is not UTF-8 text, or it is over 1 MB\n")
+    }
+    for id in r.skipped { out.push("\nSKIPPED  $id\n") }
+    if r.certain_tried > 0 || r.missing_verdicts > 0 {
+        out.push("\nWrong answers accepted: ${r.fooled.len()} of ${r.certain_tried}\n")
+    } else {
+        out.push("\nNo answer that is certainly wrong was tried, so this says little about the grader.\n")
+    }
+    if r.altered_tried > 0 {
+        out.push("Altered answers accepted: ${r.look.len()} of ${r.altered_tried} (they may still be right; check each one)\n")
+    }
+    if r.outcome() is .Unclear {
+        out.push("\nNot a pass: some answers got no verdict.\n")
+    }
+    if r.certain_tried > 0 && r.fooled.len() == r.certain_tried && r.look.len() == r.altered_tried {
+        out.push("\nEverything was accepted. If the grader reports its verdict in its output and always\nexits with 0, run again with --accept-text and the words it prints for a pass.\n")
+    }
+    out
+}
+
+fn push_findings(mut out: str, label: str, findings: Vec<Finding>) {
+    for f in findings {
+        out.push("\n$label  ${f.id}\n    ${f.what}\n")
+    }
+}

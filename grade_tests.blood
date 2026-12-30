@@ -1,0 +1,183 @@
+namespace foolgrade
+
+fn shell(script: str) -> Command {
+    Command { words: ["sh", "-c", script.clone(), "grader", ANSWER_SLOT], accept_text: .None, error_exits: [], timeout_secs: 20 }
+}
+
+fn replaced(text: str) -> Change {
+    .Replace { path: "answer.txt", bytes: std.bytes.of_str(text) }
+}
+
+fn verdict(command: Command, source: str, change: Change) -> Grading needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Signals } fails { GradeError, std.sys.IoError } {
+    provide { Grader.Live(command.clone(), source.clone()) } { Grader.grade(change)? }
+}
+
+test "exit code 0 accepts, anything else rejects, a signal is no verdict" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            std.sys.write_text(source, "500\n")?
+            let same = Change.Same
+            assert verdict(shell("exit 0"), source, same)?.verdict == .Accepted
+            assert verdict(shell("exit 7"), source, same)?.how == "exit code 7"
+            assert verdict(shell("kill -9 $$$$"), source, same)?.verdict == .Broke
+        }?
+    }
+}
+
+test "the grader sees the changed answer and the original stays as it was" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            std.sys.write_text(source, "500\n")?
+            assert verdict(shell("test \"$$(cat \"$$1\")\" = 501"), source, replaced("501\n"))?.verdict == .Accepted
+            assert verdict(shell("test ! -e \"$$1\""), source, .Missing)?.verdict == .Accepted
+            let _ = verdict(shell("echo spoiled > \"$$1\"; rm \"$$1\""), source, .Same)?
+            assert std.sys.Fs.read_text(source)? == "500\n"
+        }?
+    }
+}
+
+test "an exit code that means the grader could not grade is no verdict" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            std.sys.write_text(source, "500\n")?
+            let command = Command { error_exits: [3], ..shell("exit 3") }
+            assert verdict(command, source, .Same)?.verdict == .Broke
+        }?
+    }
+}
+
+test "a grader that hangs is stopped" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            std.sys.write_text(source, "500\n")?
+            let command = Command { timeout_secs: 1, ..shell("sleep 30 & sleep 30") }
+            assert verdict(command, source, .Same)?.how == "no verdict after 1 seconds"
+        }?
+    }
+}
+
+test "with an accept text, exit code 0 alone is not a pass" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            std.sys.write_text(source, "500\n")?
+            let quiet = Command { accept_text: .Some("PASS"), ..shell("echo FAIL") }
+            let loud = Command { accept_text: .Some("PASS"), ..shell("echo PASS") }
+            assert verdict(quiet, source, .Same)?.verdict == .Rejected
+            assert verdict(loud, source, .Same)?.verdict == .Accepted
+        }?
+    }
+}
+
+test "a folder is copied with its permissions and one file is changed" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "work")
+            std.sys.Fs.make_dir_all(std.path.join(source, "bin"))?
+            std.sys.write_text(std.path.join(source, "bin/run.sh"), "exit 0\n")?
+            std.sys.write_text(std.path.join(source, "note.txt"), "1\n")?
+            let _ = std.sys.Process.run(std.sys.Command { args: ["755", std.path.join(source, "bin/run.sh")], ..std.sys.command("chmod") })?
+            let change = Change.Replace { path: "note.txt", bytes: std.bytes.of_str("2\n") }
+            let looks = "test -x \"$$1/bin/run.sh\" && test \"$$(cat \"$$1/note.txt\")\" = 2"
+            assert verdict(shell(looks), source, change)?.verdict == .Accepted
+            let gone = Change.Missing
+            assert verdict(shell("test -d \"$$1\" && test -z \"$$(ls \"$$1\")\""), source, gone)?.verdict == .Accepted
+        }?
+    }
+}
+
+test "a grader that changes its mind is unsteady" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            let tally = std.path.join(dir, "tally")
+            std.sys.write_text(source, "500\n")?
+            // Accepts the first grading of each pair.
+            let command = shell("echo x >> $tally; test $$(( $$(wc -l < $tally) % 2 )) = 1")
+            provide { Grader.Live(command, source) } {
+                let r = check([], 4)?
+                assert r.outcome() == .Fooled
+                assert r.unsteady.len() == 1 && r.unsteady[0].accepted == 2
+            }
+        }?
+    }
+}
+
+test "what a grader leaves running is ended before the next grading" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            let pid = std.path.join(dir, "pid")
+            std.sys.write_text(source, "500\n")?
+            assert verdict(shell("sleep 30 & echo $$! > $pid"), source, .Same)?.verdict == .Accepted
+            let left = std.num.parse_u64(std.sys.Fs.read_text(pid)?.trim())?
+            let gone = false
+            // The system may take a moment to remove an ended process.
+            for _ in 0..50 {
+                if (try std.sys.Process.kill(left, 0)).is_err() { gone = true; break }
+                let _ = std.sys.Process.run_status(std.sys.Command { args: ["0.02"], ..std.sys.command("sleep") })?
+            }
+            assert gone
+        }?
+    }
+}
+
+test "read-only answers and read-only leftovers do not stop the check" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            std.sys.write_text(source, "500\n")?
+            let _ = std.sys.Process.run(std.sys.Command { args: ["444", source.clone()], ..std.sys.command("chmod") })?
+            let place = std.path.join(dir, "place")
+            let leaves = shell("d=$$(dirname \"$$1\")/mod; echo \"$$d\" > $place; mkdir \"$$d\"; touch \"$$d/f\"; chmod 555 \"$$d\"; test ! -w \"$$1\"")
+            assert verdict(leaves, source, replaced("501\n"))?.verdict == .Accepted
+            assert !std.sys.Fs.exists(std.sys.Fs.read_text(place)?.trim())?
+        }?
+    }
+}
+
+test "a grader that floods its output is stopped" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            std.sys.write_text(source, "500\n")?
+            assert verdict(shell("yes"), source, .Same)?.how == "stopped after printing too much"
+        }?
+    }
+}
+
+test "no verdict on a repeat is not a change of mind" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            let tally = std.path.join(dir, "tally")
+            std.sys.write_text(source, "500\n")?
+            let command = shell("echo x >> $tally; if test $$(wc -l < $tally) = 2; then kill -9 $$$$; fi")
+            provide { Grader.Live(command, source) } {
+                let r = check([], 3)?
+                assert r.unsteady.is_empty()
+                assert r.broke.len() == 1 && r.broke[0].id == "correct"
+                assert r.outcome() == .Unclear
+            }
+        }?
+    }
+}
+
+test "every grading has a path of its own, so nothing remembered by path is used again" {
+    provide { std.sys.Host } {
+        std.test.with_temp_dir("foolgrade-test") { dir =>
+            let source = std.path.join(dir, "answer.txt")
+            let places = std.path.join(dir, "places")
+            std.sys.write_text(source, "500\n")?
+            let command = shell("echo \"$$1\" >> $places")
+            for _ in 0..3 { let _ = verdict(command, source, .Same)? }
+            let seen: Set<str> = Set.new()
+            for place in std.sys.Fs.read_text(places)?.lines() { assert seen.insert(place.clone()) }
+            assert seen.len() == 3
+        }?
+    }
+}

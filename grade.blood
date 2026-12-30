@@ -1,0 +1,200 @@
+/// Running the grader under test on one answer.
+namespace foolgrade
+
+@derive(Copy, Eq, Show)
+pub enum Verdict {
+    Accepted,
+    Rejected,
+    /// The grader could not grade: it was killed, was stopped, or said so with its exit code.
+    Broke,
+}
+
+pub struct Grading {
+    pub verdict: Verdict,
+    /// How the grader ended, in words.
+    pub how: str,
+}
+
+/// One type for every failure, because `try` can hold only one while the clean-up runs.
+pub enum GradeError {
+    /// The grader's program could not be started.
+    CannotStart { program: str },
+    /// The user pressed Ctrl-C or closed the terminal, or the system asked foolgrade to stop.
+    Interrupted,
+    Io { path: str, kind: std.sys.IoKind },
+}
+
+/// Grades the correct answer with `change` made to it. Tests swap in graders with known flaws.
+pub service Grader {
+    fn grade(change: Change) -> Grading fails { GradeError };
+}
+
+/// The grader command and how to read its verdict.
+pub struct Command {
+    /// The program and its arguments. `{answer}` stands for the path of the answer.
+    pub words: Vec<str>,
+    /// When set, a grading is accepted only if the output also contains this text.
+    pub accept_text: Option<str>,
+    /// Exit codes that mean the grader could not grade, not that it rejected the answer.
+    pub error_exits: Vec<u64>,
+    pub timeout_secs: u64,
+}
+
+pub const ANSWER_SLOT: str = "{answer}"
+
+/// The most a grader may print before it is stopped.
+const MAX_OUTPUT_BYTES: u64 = 16_777_216
+
+/// How often a running grader is checked for Ctrl-C and for too much output.
+const BEAT_NS: u64 = 100_000_000
+
+/// Runs the real command. Each grading gets its own copy of the answer at `source`, in a new folder
+/// that is removed afterwards. So what a grader does to the answer it is given changes neither the
+/// original nor the next probe, and nothing it remembers by path, such as compiled code, is used again.
+pub layer Grader.Live(move command: Command, move source: str): Grader needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Signals } fails { std.sys.IoError } {
+    let watcher: std.sys.SignalWatcher = watch_for_stop()?
+    defer close_quiet(move watcher)
+
+    fn grade(change: Change) -> Grading fails { GradeError } {
+        try {
+            std.test.with_temp_dir("foolgrade") { scratch =>
+                let grading = try grade_copy(command, source, scratch, change, watcher)
+                clear(scratch)?
+                grading?
+            }?
+        } catch {
+            std.sys.IoError { path, kind } => fail .Io { path, kind },
+            e => fail e,
+        }
+    }
+}
+
+fn watch_for_stop() -> std.sys.SignalWatcher needs { std.sys.Signals } fails { std.sys.IoError } {
+    std.sys.Signals.open([.Int, .Term, .Hup, .Quit])?
+}
+
+fn close_quiet(move watcher: std.sys.SignalWatcher) needs { std.sys.Signals } {
+    let _ = try std.sys.Signals.close(move watcher)
+}
+
+fn grade_copy(command: Command, source: str, scratch: str, change: Change, watcher: std.sys.SignalWatcher) -> Grading needs { std.sys.Fs, std.sys.Process, std.sys.Signals } fails { GradeError } {
+    try {
+        let answer = lay_out(source, std.path.join(scratch, "answer"), change)?
+        run(command, answer, std.path.join(scratch, "output"), watcher)?
+    } catch {
+        std.sys.IoError { path, kind } => fail .Io { path, kind },
+        e => fail e,
+    }
+}
+
+/// Empties `scratch`, even when the grader left locked files or read-only folders in it.
+fn clear(scratch: str) needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    let removed = try std.sys.Fs.remove_tree(scratch)
+    if removed.is_ok() { return }
+    // Only macOS and BSD let an ordinary user lock a file, with `chflags`.
+    let unlock = std.sys.command("sh")
+    unlock.args = ["-c", "chflags -R nouchg \"$$1\" 2>/dev/null; chmod -R u+rwx \"$$1\"", "sh", scratch.clone()]
+    let _ = std.sys.Process.run_status(unlock)?
+    std.sys.Fs.remove_tree(scratch)?
+}
+
+/// Copies the correct answer into the folder `into`, applies `change`, and returns the copy's path.
+fn lay_out(source: str, into: str, change: Change) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all(into)?
+    let copy = std.path.join(into, std.path.file_name(source) ?? "answer")
+    let folder = is_folder(source)?
+    match change {
+        .Missing => if folder { std.sys.Fs.make_dir_all(copy)? },
+        .Same => copy_tree(source, copy)?,
+        .Replace { path, bytes } => {
+            copy_tree(source, copy)?
+            replace(if folder { std.path.join(copy, path) } else { copy.clone() }, bytes)?
+        },
+    }
+    copy
+}
+
+/// Whether `path`, or what it links to, is a folder.
+pub fn is_folder(path: str) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.stat(std.sys.Fs.resolve(path)?)?.kind is .Dir
+}
+
+/// Puts a new file with the same permissions in place of the one at `path`, which may be read-only.
+fn replace(path: str, bytes: [u8]) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let mode = std.sys.Fs.stat(path)?.mode.to_u32() & 0o777
+    std.sys.Fs.remove(path)?
+    let fd = std.sys.Fs.open_mode_os(std.path.OsPath.from_str(path), .CreateNew, mode)?
+    defer std.sys.Fs.close_quiet(move fd)
+    std.sys.Fs.write_all(fd, bytes)?
+}
+
+fn copy_tree(from: str, to: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    if is_folder(from)? {
+        std.sys.Fs.make_dir_all(to)?
+        for entry in std.sys.Fs.list(from)? {
+            copy_tree(std.path.join(from, entry.name), std.path.join(to, entry.name))?
+        }
+    } else {
+        let _ = std.sys.Fs.copy_file(std.sys.Fs.resolve(from)?, to)?
+    }
+}
+
+/// Runs the grader in a session of its own and ends what is left of it, so that nothing one grading
+/// started can answer for the next. A process that moved to another session or group survives.
+fn run(command: Command, answer: str, output: str, watcher: std.sys.SignalWatcher) -> Grading needs { std.sys.Fs, std.sys.Process, std.sys.Signals } fails { GradeError, std.sys.IoError } {
+    let words = [word.replace(ANSWER_SLOT, answer) for word in command.words]
+    let cmd = std.sys.command(words[0])
+    cmd.args = words.slice(1, words.len())
+    cmd.timeout_ns = command.timeout_secs * 1_000_000_000
+    let options = std.sys.SpawnOptions {
+        stdin: .Null,
+        stdout: .File { path: output.clone() },
+        stderr: .MergeStdout,
+        // No terminal: a grader that changed its settings would be paused by the system.
+        detached: true,
+        ..std.sys.SpawnOptions.piped()
+    }
+    let child = try { std.sys.spawn_io(cmd, options)? } catch {
+        std.sys.IoError { .. } => fail .CannotStart { program: words[0].clone() },
+    }
+    let ended = try wait(mut child, command, output, watcher)
+    std.sys.IoChild.abort(move child)
+    match ended? {
+        .Broke(how) => Grading { verdict: .Broke, how: how.clone() },
+        .Exited(.Code(code)) => {
+            if command.error_exits.contains(code.to_u64()) {
+                return Grading { verdict: .Broke, how: "exit code $code, which means it could not grade" }
+            }
+            let accepted = code == 0 && says(output, command.accept_text)?
+            Grading { verdict: if accepted { .Accepted } else { .Rejected }, how: "exit code $code" }
+        },
+        .Exited(.Signal(number)) => Grading { verdict: .Broke, how: "killed by signal $number" },
+        .Exited(.Unknown) => Grading { verdict: .Broke, how: "ended in an unknown way" },
+    }
+}
+
+enum Ended {
+    Exited { status: std.sys.Exit },
+    Broke { how: str },
+}
+
+fn wait(mut child: std.sys.IoChild, command: Command, output: str, watcher: std.sys.SignalWatcher) -> Ended needs { std.sys.Fs, std.sys.Signals } fails { GradeError } {
+    try {
+        loop {
+            let ended = child.wait_within(BEAT_NS)?
+            // Read before returning, or a run of fast gradings would never stop.
+            if std.sys.Signals.try_recv(watcher)? is .Some(_) { fail GradeError.Interrupted }
+            if ended is .Some(status) { return .Exited(status) }
+            if std.sys.Fs.stat(output)?.len > MAX_OUTPUT_BYTES { return .Broke("stopped after printing too much") }
+        }
+    } catch {
+        std.sys.IoError { kind, .. } if kind is .TimedOut => .Broke("no verdict after ${command.timeout_secs} seconds"),
+        std.sys.IoError { path, kind } => fail .Io { path, kind },
+        e => fail e,
+    }
+}
+
+fn says(output: str, accept_text: Option<str>) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    let .Some(text) = accept_text else { return true }
+    std.text.from_utf8_lossy(std.sys.Fs.read(output)?).contains(text)
+}

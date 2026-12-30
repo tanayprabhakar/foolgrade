@@ -1,0 +1,8 @@
+/// `foolgrade`: hands a grader answers that are known to be right or wrong and reports the wrong
+/// ones it accepted.
+Package {
+    name: "foolgrade"
+    version: "0.1.0"
+    entry: "foolgrade.main"
+    toolchain: "0.0.28"
+}

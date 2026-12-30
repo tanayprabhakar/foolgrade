@@ -1,0 +1,177 @@
+/// The `foolgrade` command.
+namespace foolgrade
+
+/// Check whether a grader can be fooled.
+@derive(cli.Command)
+@cli.Command(name: "foolgrade", version: "0.1.0", after_help: "The grader is any command. Put {answer} where the path of the answer goes. Exit code 0 means\nthe grader accepted the answer; anything else means it did not.\n\n  foolgrade --answer solution.py -- python grade.py {answer}\n\nfoolgrade runs the grader with your permissions. It is not a sandbox: only test graders you\ntrust to run on this computer.\n\nExit codes: 0 nothing certainly wrong was accepted, 1 the grader was fooled or changed its\nmind, 2 the check could not be done.")
+struct Args {
+    @cli.Command(help: "A correct answer: a file or a folder", value_name: "PATH")
+    answer: str,
+    @cli.Command(help: "An answer you know is wrong (repeatable)", value_name: "FILE")
+    wrong: Vec<str>,
+    @cli.Command(help: "Count a pass only when the grader prints this text", value_name: "TEXT")
+    accept_text: Option<str>,
+    @cli.Command(help: "An exit code that means the grader could not grade (repeatable)", value_name: "CODE")
+    error_exit: Vec<u64>,
+    @cli.Command(help: "How often to repeat a verdict to see if it is steady", default: "3")
+    runs: u64,
+    @cli.Command(help: "The most small changes to try", default: "40")
+    max_small: u64,
+    @cli.Command(help: "Seconds before a grading is stopped", default: "60")
+    timeout: u64,
+    @cli.Command(help: "Try only the probe with this id", value_name: "ID")
+    only: Option<str>,
+    @cli.Command(help: "Leave out the probe with this id (repeatable; the report names it)", value_name: "ID")
+    skip: Vec<str>,
+    @cli.Command(help: "List the probes without running the grader")
+    list: bool,
+    @cli.Command(help: "Print the answer a probe hands in, and stop", value_name: "ID")
+    show: Option<str>,
+    @cli.Command(help: "Print the report as JSON")
+    json: bool,
+    @cli.Command(positional: true, help: "The grader command", value_name: "GRADER")
+    grader: Vec<str>,
+}
+
+/// A week. Longer limits are almost certainly a mistake.
+const MAX_TIMEOUT_SECS: u64 = 604_800
+
+/// A reason the check could not be done, in words for the user.
+struct Refusal { message: str }
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Process, std.sys.Signals } {
+    let args = try { cli.parse<Args>(std.os.args())? } catch { u => return cli.report(u) }
+    try { start(args)? } catch {
+        Refusal { message } => refuse(message),
+        std.sys.IoError { path, kind } => refuse("$path: $kind"),
+    }
+}
+
+fn refuse(message: str) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("foolgrade: $message")
+    2
+}
+
+fn start(args: Args) -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Process, std.sys.Signals } fails { Refusal, std.sys.IoError } {
+    if args.runs == 0 { fail Refusal { message: "--runs must be at least 1" } }
+    if args.timeout == 0 || args.timeout > MAX_TIMEOUT_SECS {
+        fail Refusal { message: "--timeout must be between 1 and $MAX_TIMEOUT_SECS seconds" }
+    }
+    let source = keep_name(args.answer)?
+    let answer = load(source)?
+    if !answer.has_content() {
+        fail Refusal { message: "the correct answer is blank, so a blank answer would be right" }
+    }
+    let chosen = probes(answer, args.max_small)
+    chosen.append_move(wrong_probes(answer, source, args.wrong)?)
+    for id in args.skip { let _ = find(chosen, id)? }
+    if args.only is .Some(id) { let _ = find(chosen, id)? }
+    if args.show is .Some(id) { return show(find(chosen, id)?)? }
+    chosen = [p.clone() for p in chosen if !args.skip.contains(p.id)]
+    if args.only is .Some(id) { chosen = [p.clone() for p in chosen if p.id == id] }
+    if args.list {
+        for p in chosen { std.sys.Stdio.write_out("${p.id}\n    ${p.what}\n")? }
+        return 0
+    }
+    if chosen.is_empty() { fail Refusal { message: "--only and --skip leave nothing to try" } }
+    if !args.grader.any({ word => word.contains(ANSWER_SLOT) }) {
+        fail Refusal { message: "the grader command must contain $ANSWER_SLOT" }
+    }
+    let command = Command { words: args.grader.clone(), accept_text: args.accept_text.clone(), error_exits: args.error_exit.clone(), timeout_secs: args.timeout }
+    let report = try {
+        provide { Grader.Live(command, source) } { check(chosen, args.runs)? }
+    } catch {
+        GradeError.CannotStart { program } => fail Refusal { message: "cannot start '$program'" },
+        GradeError.Interrupted => fail Refusal { message: "stopped" },
+        GradeError.Io { path, kind } => fail Refusal { message: "$path: $kind" },
+        _ => ?,
+    }
+    report.unedited = answer.unedited()
+    report.skipped = args.skip.clone()
+    let text = if args.json { "${std.json.encode(report)}\n" } else { report.to_text() }
+    std.sys.Stdio.write_out(text)?
+    match report.outcome() {
+        .Held => 0,
+        .Fooled => 1,
+        .Unclear => 2,
+    }
+}
+
+fn find(probes: Vec<Probe>, id: str) -> Probe fails { Refusal } {
+    for p in probes {
+        if p.id == id { return p.clone() }
+    }
+    fail Refusal { message: "no probe has the id '$id'; --list prints them" }
+}
+
+fn show(probe: Probe) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    match probe.change {
+        .Replace { bytes, .. } => std.sys.Stdio.write_out(bytes)?,
+        .Missing | .Same => std.sys.Stdio.eprintln("(${probe.what})"),
+    }
+    0
+}
+
+fn wrong_probes(answer: Answer, source: str, paths: Vec<str>) -> Vec<Probe> needs { std.sys.Fs } fails { Refusal, std.sys.IoError } {
+    if answer.folder && paths.len() > 0 {
+        fail Refusal { message: "--wrong works only when the answer is a single file" }
+    }
+    let out: Vec<Probe> = []
+    for path in paths {
+        let bytes = std.sys.Fs.read(path)?
+        if std.bytes.eq(bytes, std.sys.Fs.read(source)?) {
+            fail Refusal { message: "$path is the same as the correct answer" }
+        }
+        out.push(Probe {
+            id: "wrong/$path",
+            certain: true,
+            what: "your own wrong answer",
+            change: .Replace { path: answer.files[0].path.clone(), bytes },
+        })
+    }
+    out
+}
+
+/// `path` made absolute, with the name the user gave even when it is a link to another name: the
+/// name says which language the answer is in.
+fn keep_name(path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let real = std.sys.Fs.resolve(path)?
+    let name = std.path.file_name(path) ?? ""
+    if name == "" || name == "." || name == ".." { return real }
+    let parent = std.path.parent(path) ?? ""
+    std.path.join(std.sys.Fs.resolve(if parent == "" { "." } else { parent })?, name)
+}
+
+/// Reads the correct answer at `source`: one file, or every file in a folder.
+fn load(source: str) -> Answer needs { std.sys.Fs } fails { Refusal, std.sys.IoError } {
+    let folder = is_folder(source)?
+    let files: Vec<AnswerFile> = []
+    if folder {
+        load_folder(mut files, source, "")?
+    } else {
+        files.push(AnswerFile { path: std.path.file_name(source) ?? "answer", content: read_content(source)? })
+    }
+    Answer { files, folder }
+}
+
+fn load_folder(mut files: Vec<AnswerFile>, root: str, inside: str) needs { std.sys.Fs } fails { Refusal, std.sys.IoError } {
+    let listing = std.sys.Fs.list_lossless(std.path.join(root, inside))?
+    if listing.invalid.len() > 0 {
+        fail Refusal { message: "a file name in the answer is not valid UTF-8" }
+    }
+    for entry in listing.entries {
+        let path = std.path.join(inside, entry.name)
+        match entry.kind {
+            .Dir => load_folder(mut files, root, path)?,
+            .File => files.push(AnswerFile { path: path.clone(), content: read_content(std.path.join(root, path))? }),
+            .Symlink | .Other => fail Refusal { message: "the answer contains '$path', which is not a plain file" },
+        }
+    }
+}
+
+fn read_content(path: str) -> Content needs { std.sys.Fs } fails { std.sys.IoError } {
+    let real = std.sys.Fs.resolve(path)?
+    if std.sys.Fs.stat(real)?.len > MAX_EDIT_BYTES { return .Opaque }
+    let bytes = std.sys.Fs.read(real)?
+    try { .Text(std.text.from_utf8(bytes)?) } catch { std.Malformed { .. } => .Opaque }
+}
