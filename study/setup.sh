@@ -1,6 +1,6 @@
 #!/bin/sh
 # Fetch the pinned graders and install what they need. Safe to run again.
-# About 1.3 GB on disk. No containers, models or paid services.
+# About 1.5 GB on disk. No containers, models or paid services.
 set -eu
 cd "$(dirname "$0")"
 
@@ -41,6 +41,17 @@ fetch triviaqa mandarjoshi90/triviaqa ca43b5820b107f3970cf4b7d67f7db7a98117b79
 fetch tau-bench sierra-research/tau-bench 59a200c6d575d595120f1cb70fea53cef0632f6b
 fetch webarena web-arena-x/webarena dce04686a56253aefba7b18a4fa0937cf1dc987b
 fetch cruxeval facebookresearch/cruxeval 190faf16d175b5847b0af05d937872b1fb395942
+# Round two.
+fetch livecodebench LiveCodeBench/LiveCodeBench 28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24 \
+  /lcb_runner/ /LICENSE /README.md /ERRATA.md
+fetch simple-evals openai/simple-evals 652c89d0ca9df547706735883097e9537d40dc47
+fetch arc-agi-benchmarking arcprize/arc-agi-benchmarking 82d20e6859f5e1bf7ebca20870d74d6929d9714f \
+  /src/arc_agi_benchmarking/ /cli/ /main.py /LICENSE.md /README.md
+fetch arc-agi fchollet/ARC-AGI 399030444e0ab0cc8b4e199870fb20b863846f34 \
+  /data/evaluation/ /LICENSE /README.md
+fetch inspect_evals UKGovernmentBEIS/inspect_evals 4a585c76ec67397e99b6331ef4aad1dd2060bb74 \
+  '/src/inspect_evals/*.py' /src/inspect_evals/utils/ /src/inspect_evals/agent_threat_bench/ \
+  /LICENSE /README.md
 
 # download <url> <file> <sha256>
 download() {
@@ -52,12 +63,24 @@ download https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/M
   data/MbppPlus.jsonl.gz af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63
 download https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/tokenizers/punkt.zip \
   data/punkt.zip 51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec
+download https://huggingface.co/datasets/livecodebench/test_generation/resolve/6f3ac40bbecf81eba15899139d279b077f2816fd/test.parquet \
+  data/lcb_test_generation.parquet 4826aa00c059d6d47a099606ceed2d0e51d3aeeb1868f1bcf349a038bb64b4b1
+download https://huggingface.co/datasets/livecodebench/execution-v2/resolve/ff6ea0e2a638001006ddcc41259eff23a4283fb2/data/test-00000-of-00001.parquet \
+  data/lcb_execution.parquet c54e4377642f689758c2ee8664457af1b95ba95813a18208003c7a5a1efa410f
+simple_evals=https://openaipublic.blob.core.windows.net/simple-evals
+download $simple_evals/mmlu.csv \
+  data/simple_evals_mmlu.csv 15b6785d49e0012602e089558a7a0dfb916baf97e9295aa25b48062f13c6afbb
+download $simple_evals/drop_v0_dev.jsonl.gz \
+  data/simple_evals_drop_v0_dev.jsonl.gz 7a58d35552dc476699d87ee8af0254f63e9f00f5a7f6b8b033e11c933157e186
+download $simple_evals/mgsm_en.tsv \
+  data/simple_evals_mgsm_en.tsv 50021d0f28cc957edcb44e7806425b1c7fbd648ddcb9e0a8ec689d10e57d40fa
 unzip -q -o data/punkt.zip -d data/nltk_data/tokenizers
 
 [ -d .venv ] || uv venv -q --python 3.11 .venv
 uv pip sync -q --python .venv/bin/python requirements.txt
 # BFCL and WebArena pin versions that conflict with the others and with each other.
-for name in bfcl webarena; do
+# inspect_evals is kept apart so that it cannot change the shared versions.
+for name in bfcl webarena inspect_evals; do
   [ -d ".deps/$name" ] ||
     uv pip install -q --python .venv/bin/python --target ".deps/$name" -r "requirements-$name.txt"
 done

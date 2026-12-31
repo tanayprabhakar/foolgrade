@@ -1,0 +1,309 @@
+{
+ "date": "2026-12-31",
+ "reported": "2026-08-03",
+ "repositories": 221,
+ "after": 30,
+ "months": [
+  {
+   "month": "2024-01",
+   "before": 2,
+   "after": 0
+  },
+  {
+   "month": "2024-02",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "month": "2024-03",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "month": "2024-04",
+   "before": 4,
+   "after": 0
+  },
+  {
+   "month": "2024-05",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "month": "2024-06",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "month": "2024-07",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "month": "2024-08",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "month": "2024-09",
+   "before": 4,
+   "after": 0
+  },
+  {
+   "month": "2024-10",
+   "before": 8,
+   "after": 0
+  },
+  {
+   "month": "2024-11",
+   "before": 1,
+   "after": 0
+  },
+  {
+   "month": "2024-12",
+   "before": 2,
+   "after": 0
+  },
+  {
+   "month": "2025-01",
+   "before": 4,
+   "after": 0
+  },
+  {
+   "month": "2025-02",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "month": "2025-03",
+   "before": 9,
+   "after": 0
+  },
+  {
+   "month": "2025-04",
+   "before": 6,
+   "after": 0
+  },
+  {
+   "month": "2025-05",
+   "before": 18,
+   "after": 0
+  },
+  {
+   "month": "2025-06",
+   "before": 4,
+   "after": 0
+  },
+  {
+   "month": "2025-07",
+   "before": 4,
+   "after": 0
+  },
+  {
+   "month": "2025-08",
+   "before": 6,
+   "after": 0
+  },
+  {
+   "month": "2025-09",
+   "before": 5,
+   "after": 0
+  },
+  {
+   "month": "2025-10",
+   "before": 11,
+   "after": 0
+  },
+  {
+   "month": "2025-11",
+   "before": 11,
+   "after": 0
+  },
+  {
+   "month": "2025-12",
+   "before": 13,
+   "after": 0
+  },
+  {
+   "month": "2026-01",
+   "before": 13,
+   "after": 0
+  },
+  {
+   "month": "2026-02",
+   "before": 10,
+   "after": 0
+  },
+  {
+   "month": "2026-03",
+   "before": 12,
+   "after": 0
+  },
+  {
+   "month": "2026-04",
+   "before": 13,
+   "after": 0
+  },
+  {
+   "month": "2026-05",
+   "before": 12,
+   "after": 0
+  },
+  {
+   "month": "2026-06",
+   "before": 13,
+   "after": 0
+  },
+  {
+   "month": "2026-07",
+   "before": 6,
+   "after": 0
+  },
+  {
+   "month": "2026-08",
+   "before": 0,
+   "after": 5
+  },
+  {
+   "month": "2026-09",
+   "before": 0,
+   "after": 10
+  },
+  {
+   "month": "2026-10",
+   "before": 0,
+   "after": 6
+  },
+  {
+   "month": "2026-11",
+   "before": 0,
+   "after": 4
+  },
+  {
+   "month": "2026-12",
+   "before": 0,
+   "after": 5
+  }
+ ],
+ "separate_histories": 190,
+ "median_stars": 1,
+ "without_stars": 91,
+ "files_with_the_same_line": 240,
+ "files_with_a_different_check": 2,
+ "files_without_the_function": 8,
+ "like_meta": 22,
+ "like_livecodebench": 202,
+ "named": [
+  {
+   "repo": "QwenLM/Qwen3-Coder",
+   "stars": 16902,
+   "added": "2024-09-25",
+   "like": [
+    "facebookresearch/cruxeval"
+   ],
+   "files": [
+    "qwencoder-eval/base/benchmarks/cruxeval/evaluation/utils_general.py",
+    "qwencoder-eval/instruct/cruxeval/evaluation/utils_general.py"
+   ]
+  },
+  {
+   "repo": "ML-GSAI/LLaDA",
+   "stars": 4033,
+   "added": "2025-09-23",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "opencompass/opencompass/datasets/livecodebench/evaluator.py"
+   ]
+  },
+  {
+   "repo": "ANative-Lab/EvoAgentX",
+   "stars": 3481,
+   "added": "2025-03-15",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "evoagentx/benchmark/lcb_utils/evaluation.py"
+   ]
+  },
+  {
+   "repo": "LeapLabTHU/Absolute-Zero-Reasoner",
+   "stars": 1940,
+   "added": "2025-06-01",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "evaluation/code_eval/coding/LiveCodeBench/lcb_runner/evaluation/compute_code_execution_metrics.py"
+   ]
+  },
+  {
+   "repo": "PRIME-RL/PRIME",
+   "stars": 1871,
+   "added": "2025-01-05",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "eval/Coding/livecodebench/LiveCodeBench-main/lcb_runner/evaluation/compute_code_execution_metrics.py"
+   ]
+  },
+  {
+   "repo": "AlibabaResearch/DAMO-ConvAI",
+   "stars": 1630,
+   "added": "2026-06-10",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "EvoTrainer/roll/utils/local_code/evaluator.py"
+   ]
+  },
+  {
+   "repo": "slee-persis/GVS5H",
+   "stars": 1311,
+   "added": "2026-08-27",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "codebase/livecodebench/lcb_runner/evaluation/compute_code_execution_metrics.py"
+   ]
+  },
+  {
+   "repo": "AISBench/benchmark",
+   "stars": 874,
+   "added": "2025-11-12",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "ais_bench/benchmark/datasets/livecodebench/evaluator.py"
+   ]
+  },
+  {
+   "repo": "OPPO-PersonalAI/Agent_Foundation_Models",
+   "stars": 591,
+   "added": "2025-08-05",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "verl/verl/utils/reward_score/livecodebench/lcb_runner/evaluation/compute_code_execution_metrics.py"
+   ]
+  },
+  {
+   "repo": "JetAstra/SDAR",
+   "stars": 535,
+   "added": "2025-12-01",
+   "like": [
+    "LiveCodeBench/LiveCodeBench"
+   ],
+   "files": [
+    "sdar/evaluation/opencompass/opencompass/datasets/livecodebench/evaluator.py"
+   ]
+  }
+ ]
+}

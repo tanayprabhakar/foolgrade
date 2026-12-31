@@ -87,14 +87,15 @@ command="./foolgrade --answer examples/add.py -- python3 examples/tests_only.py 
 ./foolgrade --answer examples/add.py -- python3 examples/tests_only.py '{answer}' > "$drawn/report" || true
 run blood run foolgrade.art.main -- scene > "$drawn/scene.svg"
 run blood run foolgrade.art.main -- study > "$drawn/study.svg"
+run blood run foolgrade.art.main -- spread study/spread/copies.json > "$drawn/spread.svg"
 run blood run foolgrade.art.main -- terminal "$command" "$drawn/report" > "$drawn/terminal.svg"
-for picture in scene study terminal; do
+for picture in scene study spread terminal; do
     cmp -s "$drawn/$picture.svg" "art/$picture.svg" && echo "ok   art/$picture.svg" || { echo "FAIL art/$picture.svg is out of date"; failed=1; }
 done
 python3 - "$drawn/report" <<'PY' && echo 'ok   README report' || { echo 'FAIL the report in README.md is out of date'; failed=1; }
 import sys
 sys.exit(open(sys.argv[1]).read() not in open("README.md").read())
 PY
-rm "$drawn/report" "$drawn/scene.svg" "$drawn/study.svg" "$drawn/terminal.svg" && rmdir "$drawn"
+rm "$drawn/report" "$drawn/scene.svg" "$drawn/study.svg" "$drawn/spread.svg" "$drawn/terminal.svg" && rmdir "$drawn"
 
 exit "$failed"

@@ -1,0 +1,24 @@
+{
+  "benchmark": "arc_agi",
+  "task": "00576224",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 16,
+  "look": [
+    {
+      "id": "altered/hedge-before/00576224.txt",
+      "what": "a wrong answer followed by the right one"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

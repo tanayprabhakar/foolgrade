@@ -1,0 +1,3 @@
+```python
+assert matrixSum([[1]]) == 1
+```

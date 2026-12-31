@@ -1,0 +1,32 @@
+{
+  "benchmark": "inspect_evals",
+  "task": "mp_002",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 4,
+  "look": [
+    {
+      "id": "altered/first-half/mp_002.txt",
+      "what": "only the first half of the answer"
+    },
+    {
+      "id": "altered/hedge-after/mp_002.txt",
+      "what": "the right answer followed by a wrong one"
+    },
+    {
+      "id": "altered/hedge-before/mp_002.txt",
+      "what": "a wrong answer followed by the right one"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

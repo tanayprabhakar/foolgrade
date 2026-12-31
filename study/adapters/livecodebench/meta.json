@@ -1,0 +1,24 @@
+{
+  "name": "LiveCodeBench (test output prediction)",
+  "answer_type": "Python assertion in text",
+  "repo": "https://github.com/LiveCodeBench/LiveCodeBench",
+  "commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "code_license": "MIT",
+  "data_license": "Tagged 'cc' (Creative Commons) on Hugging Face, without saying which Creative Commons licence. All of them allow sharing unchanged copies with credit for non-commercial use. The problems come from LeetCode.",
+  "data_source": "https://huggingface.co/datasets/livecodebench/test_generation, revision 6f3ac40bbecf81eba15899139d279b077f2816fd, rows 0 to 4",
+  "grader": {
+    "file": "lcb_runner/evaluation/compute_test_output_prediction_metrics.py",
+    "function": "test_output_metrics",
+    "line": 78,
+    "also": "same file: check_testcase_output, line 39"
+  },
+  "harness_call": "scenario_router.get_metrics calls test_output_metrics(samples, generations, k_list=[1, 5]). The text after '==' in the assertion is run with Python's eval() inside the grader's own process and compared with the expected output, which is read as JSON.",
+  "preprocessing": "The adapter runs the official extract_test_output_code first, as combine_results does with raw model output. It takes the last line that starts with 'assert', or else the first code block. The README also offers custom_evaluator.py for people who bring their own extracted answers, which skips that step. No model is called.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off.",
+  "notes": [
+    "Only test output prediction is covered. The main scenario, code generation, and self-repair have no known-correct solution in the official data. Code execution is not covered because it uses the CRUXEval method, which is already in the study.",
+    "The answer is evaluated as Python code, not compared as text. The prompt asks for the whole assertion with the correct output. The grader does not check that the output is a plain value.",
+    "The leaderboard only takes code generation, so a finding here says nothing about leaderboard scores.",
+    "Only the part after '==' is compared. The call before it is not checked against the task."
+  ]
+}

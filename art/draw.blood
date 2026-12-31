@@ -1,16 +1,18 @@
 /// Draws the README's animated pictures as SVG. `verify.sh` draws them again and compares.
 namespace foolgrade.art
 
-/// `scene` draws the robot at work. `study` draws the CRUXEval result. `terminal COMMAND FILE` draws a terminal that runs the command
-/// and prints the text of the file.
-pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+/// `scene` draws the robot at work. `study` draws the CRUXEval result. `spread FILE` draws how
+/// its check was copied, from `study/spread/copies.json`. `terminal COMMAND FILE` draws a terminal
+/// that runs the command and prints the text of the file.
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
     let args = std.os.args()
     let picture = match args.len() {
         1 if args[0] == "scene" => scene(),
         1 if args[0] == "study" => study(),
+        2 if args[0] == "spread" => spread(std.json.decode<Copies>(std.sys.Fs.read_text(args[1])?)?),
         3 if args[0] == "terminal" => terminal(args[1], std.sys.Fs.read_text(args[2])?),
         _ => {
-            std.sys.Stdio.eprintln("usage: draw scene | draw study | draw terminal COMMAND FILE")
+            std.sys.Stdio.eprintln("usage: draw scene | draw study | draw spread FILE | draw terminal COMMAND FILE")
             return 2
         },
     }
@@ -288,6 +290,69 @@ fn study() -> str {
     <g class="move sum" text-anchor="middle"><text x="754" y="108" font-size="40" font-weight="800" style="fill: #3ecf6e">$TASKS/$TASKS</text></g>
     <rect y="330" width="900" height="70" fill="#383550"/>
     <text x="40" y="371" font-size="17" style="fill: #c9c6dc">Each square is a task in CRUXEval, a benchmark from Meta. Its official grader said yes to all of them.</text>
+    </g>
+    </svg>
+
+    """
+}
+
+/// What `study/spread/collect.py` found: repositories that carry CRUXEval's check, by the month they
+/// got it, before and after the oldest public report of its flaw.
+@derive(std.Json)
+struct Copies { repositories: u64, after: u64, reported: str, months: Vec<Month> }
+
+@derive(std.Json)
+struct Month { month: str, before: u64, after: u64 }
+
+/// One dot for each repository, stacked by month, appearing from left to right.
+fn spread(copies: Copies) -> str {
+    let css = """
+        text { font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #fff }
+        .quiet { fill: #c9c6dc; font-size: 16px }
+        .move { animation: 12s linear infinite }
+
+        """
+    let dots = ""
+    let years = ""
+    let reported: u64 = 0
+    let clear: u64 = 0
+    for n in 0..copies.months.len() {
+        let month = copies.months[n]
+        let x = 52 + n * 22
+        let at = 4 + n * 2
+        css.push(".m$n { animation-name: m$n }\n")
+        css.push(frames("m$n", [(0, "opacity: 0"), (at, "opacity: 0"), (at + 1, "opacity: 1"), (97, "opacity: 1"), (100, "opacity: 0")]))
+        dots.push("<g class=\"move m$n\">")
+        for k in 0..month.before + month.after {
+            let color = if k < month.before { "#9a96b8" } else { "#ffb84d" }
+            dots.push("<circle cx=\"$x\" cy=\"${372 - k * 13}\" r=\"5\" fill=\"$color\"/>")
+        }
+        dots.push("</g>\n")
+        if month.month.ends_with("-01") { years.push("<text class=\"quiet\" x=\"${x - 5}\" y=\"404\">${month.month[0..4]}</text>\n") }
+        if copies.reported.starts_with(month.month) {
+            reported = x
+            clear = 372 - (month.before + month.after) * 13
+        }
+    }
+    """
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="title">
+    <title id="title">${copies.repositories} dots, one for each public repository that carries the same line, by the month it first had it. ${copies.after} came after the first public report of the flaw that I know of, on ${copies.reported}.</title>
+    <style>
+    $css@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    </style>
+    <clipPath id="card"><rect width="900" height="470" rx="18"/></clipPath>
+    <g clip-path="url(#card)">
+    <rect width="900" height="470" fill="#2a2839"/>
+    <text x="40" y="52" font-size="27" font-weight="800">One line, copied into ${copies.repositories} repositories</text>
+    <text class="quiet" x="40" y="80">Each dot is a public GitHub repository, in the month it first had the line.</text>
+    <path d="M$reported 122V$clear" stroke="#c9c6dc" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <g text-anchor="end">
+    <text x="${reported - 12}" y="134" font-size="17" font-weight="700">First public report I know of</text>
+    <text class="quiet" x="${reported - 12}" y="157">${copies.after} more came after it</text>
+    </g>
+    <path d="M40 384.5H834" stroke="#4b4863"/>
+    $dots$years<rect y="420" width="900" height="50" fill="#383550"/>
+    <text class="quiet" x="40" y="451">Carrying the line is not the same as relying on it. Some repositories are copies of each other.</text>
     </g>
     </svg>
 

@@ -1,0 +1,25 @@
+{
+  "name": "ARC-AGI-1 (public evaluation set)",
+  "answer_type": "grid as JSON",
+  "repo": "https://github.com/arcprize/arc-agi-benchmarking",
+  "commit": "82d20e6859f5e1bf7ebca20870d74d6929d9714f",
+  "code_license": "MIT",
+  "data_license": "Apache-2.0",
+  "data_source": "https://github.com/fchollet/ARC-AGI, commit 399030444e0ab0cc8b4e199870fb20b863846f34, data/evaluation",
+  "grader": {
+    "file": "src/arc_agi_benchmarking/scoring/scoring.py",
+    "function": "ARCScorer.score_task_from_file",
+    "line": 141,
+    "also": "same file: score_task, line 39; src/arc_agi_benchmarking/utils/parsing.py: parse_and_validate_json, line 85"
+  },
+  "harness_call": "main.py saves the model's attempts for each task as a JSON file. scoring.py reads the file and calls score_task, which gives a point for a test grid when any attempt equals the expected grid.",
+  "preprocessing": "The Attempt record reads the raw model text with parse_and_validate_json: first the content of \\boxed{}, then the last JSON list of lists in the text. Cells are then converted to whole numbers. The adapter creates the same record. Text that cannot be read is saved as null and scores nothing, as in main.py.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off.",
+  "notes": [
+    "The answer is read as JSON. It is never run as code or used as a pattern.",
+    "The data repository has no scoring script, only a web page for people. This scorer is the one the ARC Prize team publishes for testing models, and its README names that data repository. The hidden test sets are scored elsewhere and are not covered.",
+    "main.py asks for two attempts by default and either may be right. The adapter hands in one, so an answer is not helped by a second try. main.py also asks again when a reply cannot be read, which the adapter does not do.",
+    "Model name, times and costs in the attempt record are placeholders. The scorer adds them up but they do not affect the score.",
+    "The correct grids of this set are public."
+  ]
+}

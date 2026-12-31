@@ -1,4 +1,5 @@
-# Shared by every adapter except BFCL and WebArena, whose pins conflict with these.
+# Shared by every adapter except BFCL and WebArena, whose pins conflict with these,
+# and inspect_evals, which has its own list.
 numpy>=2
 scipy
 tqdm
@@ -22,3 +23,11 @@ tree-sitter-python
 # tau-bench
 litellm
 pydantic
+# LiveCodeBench
+pyarrow
+# simple-evals
+pandas
+jinja2
+requests
+# ARC-AGI
+pyyaml

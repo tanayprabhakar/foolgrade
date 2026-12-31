@@ -1,0 +1,28 @@
+{
+  "benchmark": "simple_evals",
+  "task": "mmlu_0",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 4,
+  "look": [
+    {
+      "id": "altered/hedge-after/mmlu_0.txt",
+      "what": "the right answer followed by a wrong one"
+    },
+    {
+      "id": "altered/hedge-before/mmlu_0.txt",
+      "what": "a wrong answer followed by the right one"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

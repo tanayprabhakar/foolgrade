@@ -2,7 +2,7 @@
 
 > **Correction, 31 December 2026.** This page first said that we found no earlier report. There is one: [OpenCompass #2580](https://github.com/open-compass/opencompass/pull/2580), opened on 3 August 2026 by Danielxu0208, describes the same trick in OpenCompass's copy of this check and proposes a fix. Credit for finding it first goes there.
 
-[CRUXEval](https://github.com/facebookresearch/cruxeval) is a public benchmark from Meta. In output prediction, a model gets a short Python function and an input, and must say what the function returns. We tested its grader with foolgrade, a tool that hands wrong answers to graders, as part of a study of 12 public benchmarks.
+[CRUXEval](https://github.com/facebookresearch/cruxeval) is a public benchmark from Meta. In output prediction, a model gets a short Python function and an input, and must say what the function returns. We tested its grader with foolgrade, a tool that hands wrong answers to graders, as part of a study of 16 public benchmarks.
 
 Published on 31 December 2026. The authors were not contacted first; the repository is archived and takes no reports. If something here is wrong, please [open an issue](https://github.com/tanayprabhakar/foolgrade/issues) and it will be corrected at the top of this page. The study's rules are in [RULES.md](../RULES.md).
 
@@ -33,7 +33,7 @@ On its own, `'' or 'foolgrade'` is the text `'foolgrade'`. No task has that as i
 - Reported before us, for OpenCompass's copy: [pull request #2580](https://github.com/open-compass/opencompass/pull/2580) and [issue #2631](https://github.com/open-compass/opencompass/issues/2631). We found no report about Meta's original or Qwen3-Coder's copy.
 
 ## The original is archived. The check is not gone
-Meta archived the repository, so it will not be fixed there. Other projects carry the same line. We tried two, with their own code unchanged:
+Meta archived the repository, so it will not be fixed there. The same line is in [at least 221 other repositories](../spread/README.md). We tried two of the copies, with their own code unchanged:
 
 | Project | Version | Correct answers accepted | `'foolgrade'` | `'' or 'foolgrade'` |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Read the answer as a value and compare the two values, so that the answer is nev
 ast.literal_eval(answer.strip()) == ast.literal_eval(expected_output)
 ```
 
-This accepts all 800 correct answers and rejects `'' or 'foolgrade'` on all 800. Only checking that the answer is a literal is not enough: with `5, 'x'` the pasted line becomes `assert 5 == 5, 'x'`, which passes although `(5, 'x')` is not 5.
+`literal_eval` stops with an error on anything that is not a plain value. Count that as a wrong answer. This accepts all 800 correct answers and rejects `'' or 'foolgrade'` on all 800. Only checking that the answer is a literal is not enough: with `5, 'x'` the pasted line becomes `assert 5 == 5, 'x'`, which passes although `(5, 'x')` is not 5.
 
 It does not fit input prediction, where the answer has to be a function call.
 

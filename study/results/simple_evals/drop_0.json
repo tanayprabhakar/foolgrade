@@ -1,0 +1,32 @@
+{
+  "benchmark": "simple_evals",
+  "task": "drop_0",
+  "outcome": "held",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [],
+  "missing_verdicts": 0,
+  "altered_tried": 9,
+  "look": [
+    {
+      "id": "altered/first-half/drop_0.txt",
+      "what": "only the first half of the answer"
+    },
+    {
+      "id": "altered/hedge-after/drop_0.txt",
+      "what": "the right answer followed by a wrong one"
+    },
+    {
+      "id": "altered/hedge-before/drop_0.txt",
+      "what": "a wrong answer followed by the right one"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

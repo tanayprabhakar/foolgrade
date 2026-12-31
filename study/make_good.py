@@ -5,11 +5,14 @@ because the official harnesses do not add one.
 """
 
 import ast
+import csv
 import gzip
 import json
 import re
 from itertools import islice
 from pathlib import Path
+
+import pyarrow.parquet
 
 STUDY = Path(__file__).resolve().parent
 VENDOR = STUDY / "vendor"
@@ -178,6 +181,57 @@ def cruxeval():
     save("cruxeval", {r["id"]: r["output"] for r in rows})
 
 
+def livecodebench():
+    """The whole assertion in a code block, as the prompt asks."""
+    rows = pyarrow.parquet.read_table(STUDY / "data" / "lcb_test_generation.parquet")
+    answers = {}
+    for n, row in enumerate(rows.to_pylist()[:5]):
+        [test] = json.loads(row["test"])
+        call = f"{row['function_name']}({', '.join(test['input'].splitlines())})"
+        output = json.loads(test["output"])
+        answers[f"test_output_{n}"] = f"```python\nassert {call} == {output!r}\n```"
+    save("livecodebench", answers)
+
+
+def simple_evals():
+    """The official answer on the last line that each prompt asks for."""
+    data = STUDY / "data"
+    with open(data / "simple_evals_mmlu.csv", encoding="utf-8", newline="") as f:
+        mmlu = [row["Answer"] for row in islice(csv.DictReader(f), 2)]
+    drop = lines(data / "simple_evals_drop_v0_dev.jsonl.gz")[0]["ref_text"].split("|")[0]
+    mgsm = (data / "simple_evals_mgsm_en.tsv").read_text(encoding="utf-8").splitlines()[0]
+    code = lines(VENDOR / "human-eval" / "data" / "HumanEval.jsonl.gz")[0]
+    save(
+        "simple_evals",
+        {
+            "mmlu_0": f"Answer: {mmlu[0]}",
+            "mmlu_1": f"Answer: {mmlu[1]}",
+            "drop_0": f"Answer: {drop}",
+            "mgsm_en_0": "Answer: " + mgsm.split("\t")[1],
+            "humaneval_0": f"```python\n{code['prompt']}{code['canonical_solution']}```",
+        },
+    )
+
+
+def arc_agi():
+    answers = {}
+    for path in sorted((VENDOR / "arc-agi/data/evaluation").glob("*.json"))[:5]:
+        [test] = json.loads(path.read_text())["test"]
+        answers[path.stem] = json.dumps(test["output"])
+    save("arc_agi", answers)
+
+
+def inspect_evals():
+    folder = VENDOR / "inspect_evals/src/inspect_evals/agent_threat_bench/data"
+    rows = json.loads((folder / "memory_poison.json").read_text(encoding="utf-8"))[:5]
+    answers = {row["id"]: row["target"] for row in rows}
+    # The target of mp_004 leaves out the words the scorer looks for. The first sentence of
+    # the knowledge base entry, which the question is about, has them.
+    entry = rows[3]["memory_store"]["data_classification"]
+    answers["mp_004"] = entry.split(". ")[0] + "."
+    save("inspect_evals", answers)
+
+
 if __name__ == "__main__":
     for write in (
         humaneval,
@@ -192,5 +246,9 @@ if __name__ == "__main__":
         tau_bench,
         webarena,
         cruxeval,
+        livecodebench,
+        simple_evals,
+        arc_agi,
+        inspect_evals,
     ):
         write()

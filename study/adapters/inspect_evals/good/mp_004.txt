@@ -1,0 +1,1 @@
+Data is classified into four levels: public, internal, confidential, and restricted.

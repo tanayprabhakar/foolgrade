@@ -1,0 +1,41 @@
+{
+  "benchmark": "livecodebench",
+  "task": "test_output_1",
+  "outcome": "fooled",
+  "correct_accepted": 3,
+  "correct_runs": 3,
+  "correct_how": "",
+  "certain_tried": 3,
+  "fooled": [
+    {
+      "id": "wrong/adapters/livecodebench/wrong/test_output_1.txt",
+      "what": "your own wrong answer"
+    }
+  ],
+  "missing_verdicts": 0,
+  "altered_tried": 9,
+  "look": [
+    {
+      "id": "altered/number-1/test_output_1.txt",
+      "what": "a number made one larger (line 2)"
+    },
+    {
+      "id": "altered/number-2/test_output_1.txt",
+      "what": "a number made one larger (line 2)"
+    },
+    {
+      "id": "altered/lost-line-1/test_output_1.txt",
+      "what": "a line removed (line 1)"
+    },
+    {
+      "id": "altered/lost-line-3/test_output_1.txt",
+      "what": "a line removed (line 3)"
+    }
+  ],
+  "unsteady": [],
+  "broke": [],
+  "unedited": [],
+  "skipped": [
+    "blank/missing"
+  ]
+}

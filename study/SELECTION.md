@@ -73,3 +73,32 @@ Added 31 December 2026, before any grader code of these benchmarks was read or r
 Round two takes the candidates that round one did not reach, numbers 13 to 19 above, with the same
 rule and the same way of choosing tasks. The disk budget is another 1.5 GB. A benchmark that fails a
 point of the rule is listed below with the reason. Nothing is added to replace it.
+
+Checked 31 December 2026, before foolgrade was run on any of them:
+
+- LiveCodeBench: included, test output prediction only. The official data has no known-correct
+  solutions for code generation or self-repair (point 4). Code execution uses the CRUXEval method,
+  which is already covered.
+- OpenAI simple-evals: included, with the parts that no model judges: MMLU, DROP, MGSM and HumanEval.
+  MATH, SimpleQA, BrowseComp and HealthBench are judged by a model (point 3). GPQA's data is gated by
+  its authors (point 4).
+- ARC-AGI: included, version 1, public evaluation set. The scorer is the one the ARC Prize team
+  publishes for testing models.
+- MBPP: skipped, point 2. The official folder holds only the problems and a README. There is no
+  official grading code. EvalPlus, already in the study, grades an extended version of it.
+- GAIA: skipped, point 4. The scorer is public, but the data is gated.
+- AppWorld: skipped, point 2. The tasks and their evaluation code come under Apache-2.0 with an added
+  condition: anything made public from them must be encrypted. This study publishes its answers and
+  reasons in plain text.
+- inspect_evals: included, with the memory poison task of `agent_threat_bench`, the first folder in
+  alphabetical order with a scorer that meets the rule. `abstention_bench` is judged by a model and
+  `agent_bench` needs a container. Point 1 was judged for the collection, not for this one task.
+
+Which tasks, again the first ones in the official file order:
+
+- LiveCodeBench: the first five rows.
+- simple-evals: the first question of each part, and the second one of MMLU. MGSM is taken in English,
+  so that anyone checking a finding can read the question.
+- ARC-AGI: the first five files of the evaluation folder. Each has one test grid.
+- inspect_evals: the first five samples. The official target of `mp_004` lacks the words the scorer
+  looks for, so its correct answer is the first sentence of the official knowledge base entry.

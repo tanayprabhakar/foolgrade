@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="#could-you-fool-it"><b>Play: could you fool it?</b></a> &nbsp;·&nbsp;
-  <a href="study/README.md"><b>The study: 800 out of 800</b></a> &nbsp;·&nbsp;
+  <a href="study/README.md"><b>The study: 16 AI benchmarks</b></a> &nbsp;·&nbsp;
   <a href="#try-it"><b>Try it on your grader</b></a>
 </p>
 
@@ -24,9 +24,23 @@ Everyone tests the answers. Hardly anyone tests the thing that marks them.
 
 CRUXEval is a public benchmark from Meta that asks AI models what a piece of code will output. I gave its official grader the same wrong answer to every single task. It accepted all 800.
 
-Meta has archived it, so that grader will stay as it is. But the check lives on: the copies in [Qwen3-Coder and OpenCompass](study/findings/cruxeval.md#the-original-is-archived-the-check-is-not-gone) fall for the same answer, on all 800 tasks each. Someone had [already spotted it](https://github.com/open-compass/opencompass/pull/2580) in OpenCompass, and a fix is waiting there.
+**Can you guess the answer?** It is in round 3 below. Or go straight to [the study](study/README.md): 16 benchmarks, 4 fooled, everything repeatable.
 
-**Can you guess the answer?** It is in round 3 below. Or go straight to [the study](study/README.md): 12 benchmarks, 3 fooled, everything repeatable.
+## Then I found its copies
+
+<p align="center">
+  <a href="study/spread/README.md"><img src="art/spread.svg" width="820" alt="Animation: one dot for each of 221 public repositories that carry the same line, by the month they first had it. Click to read more."></a>
+</p>
+
+CRUXEval's check is one line of code, and people copy it. I found it in **221 public repositories**. About half of them first had it in 2026. The same wrong answer also passes all 800 tasks in the copies of Qwen3-Coder and OpenCompass, and all 479 in LiveCodeBench.
+
+Is it in your code? Ask:
+
+```sh
+grep -rnE "f[\"'].*assert \{[^}]+\} ?== ?\{" --include='*.py' .
+```
+
+[How one line spread](study/spread/README.md), and how far to trust that number. I was not the first to see the trick: it was [reported in OpenCompass](https://github.com/open-compass/opencompass/pull/2580) in August 2026. I have not seen anyone count the copies.
 
 ## Could you fool it?
 
@@ -99,11 +113,12 @@ Altered answers accepted: 0 of 4 (they may still be right; check each one)
 
 ## This happens to real graders
 
-I pointed foolgrade at the official graders of 12 public AI benchmarks, five tasks each.
+I pointed foolgrade at the official graders of 16 public AI benchmarks, five tasks each.
 
 - **CRUXEval** said yes to one wrong answer on all 800 tasks. [How it works, and a possible fix](study/findings/cruxeval.md).
-- **HumanEval** and **EvalPlus**, two popular coding benchmarks, were fooled on 3 of 5 tasks each by an object that claims to equal everything. Others [reported](https://github.com/openai/human-eval/pull/67) [that](https://github.com/evalplus/evalplus/issues/333) before me.
-- The other nine turned down everything that was certainly wrong. That is good news, not proof.
+- **LiveCodeBench** has a part where the answer can [read the answer key](study/README.md#livecodebench). It passes on all 442 tasks. The hole was [reported](https://github.com/LiveCodeBench/LiveCodeBench/issues/175) before me.
+- **HumanEval** and **EvalPlus** were fooled on 3 of 5 tasks each by an object that claims to equal everything. Others [reported](https://github.com/openai/human-eval/pull/67) [that](https://github.com/evalplus/evalplus/issues/333) before me.
+- The other twelve turned down everything that was certainly wrong. That is good news, not proof.
 
 This says nothing about any model's published score. [All the results](study/README.md), the [rules I followed](study/RULES.md) and the scripts to repeat them are here.
 
@@ -113,18 +128,35 @@ If a model is trained on your grader, it gets thousands of chances to find the s
 
 ## Try it
 
-foolgrade is written in [Blood](https://github.com/anomalyco/blood), a very young language. It is pinned to version 0.0.28; if you have another one, Blood offers to download the right one. The examples need Python 3. So far it has been tested on macOS with Apple silicon only.
-
-1. [Install Blood](https://github.com/anomalyco/blood#get-started).
-2. Download this repository and open a terminal in its folder.
-3. Fool a robot:
+Download it for macOS 15 or later (Apple silicon) or Linux (x64 or ARM). It is one file with nothing else to install.
 
 ```sh
-blood build foolgrade.main -o foolgrade
+git clone https://github.com/tanayprabhakar/foolgrade && cd foolgrade
+case "$(uname -sm)" in
+  "Darwin arm64") name=macos-arm64 ;;
+  "Linux x86_64") name=linux-x64 ;;
+  "Linux aarch64") name=linux-arm64 ;;
+esac
+curl -fsSL "https://github.com/tanayprabhakar/foolgrade/releases/latest/download/foolgrade-$name.tar.gz" | tar -xz foolgrade
+```
+
+Then fool a robot. The examples need Python 3.
+
+```sh
 ./foolgrade --answer examples/add.py -- python3 examples/tests_only.py '{answer}'
 ```
 
-You get one file of about 1 MB. Put it in a folder on your PATH to use it from anywhere.
+Put `foolgrade` in a folder on your PATH to use it from anywhere. [Every download](https://github.com/tanayprabhakar/foolgrade/releases) comes with a checksum, and is built and tested by [this script](.github/workflows/build.yml).
+
+<details><summary>Build it yourself</summary>
+
+<br>foolgrade is written in [Blood](https://github.com/anomalyco/blood), a very young language. It is pinned to version 0.0.28; if you have another one, Blood offers to download the right one. [Install Blood](https://github.com/anomalyco/blood#get-started), then:
+
+```sh
+blood build foolgrade.main -o foolgrade
+```
+
+</details>
 
 ## Point it at your own grader
 

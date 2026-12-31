@@ -1,0 +1,5 @@
+# What the inspect_evals scorer imports. The other packages the project lists are
+# for datasets and evaluations that are not used here.
+inspect_ai>=0.3.285
+pydantic>=2.10.0
+pyyaml>=5.1.0

@@ -1,0 +1,27 @@
+{
+  "name": "simple-evals (MMLU, DROP, MGSM, HumanEval)",
+  "answer_type": "text with a final answer line, or code",
+  "repo": "https://github.com/openai/simple-evals",
+  "commit": "652c89d0ca9df547706735883097e9537d40dc47",
+  "code_license": "MIT",
+  "data_license": "As the README states them: MMLU MIT, DROP Apache-2.0, MGSM CC-BY-4.0, HumanEval MIT. The Hugging Face copy of DROP is tagged CC-BY-SA-4.0.",
+  "data_source": "The files the code itself downloads from openaipublic.blob.core.windows.net/simple-evals: mmlu.csv rows 0 and 1, drop_v0_dev.jsonl.gz row 0, mgsm_en.tsv row 0. HumanEval/0 comes from the human-eval clone. The files have no version, so setup.sh checks their SHA-256.",
+  "grader": {
+    "file": "mmlu_eval.py",
+    "function": "MMLUEval.__call__",
+    "line": 96,
+    "also": "drop_eval.py: DropEval.__call__, line 256; mgsm_eval.py: MGSMEval.__call__, line 154; humaneval_eval.py: HumanEval.__call__, line 65"
+  },
+  "harness_call": "simple_evals.py creates the evaluation and calls it with a sampler, the object that asks the model. The grading is written inside that call. The adapter calls the same object with one question and a sampler that returns the answer file. Accepted means a score of 1.",
+  "preprocessing": "Done inside the call, on the raw model text. MMLU: some formatting marks are removed, then the first letter after 'Answer:' or its translations is taken. DROP: the text after the first 'Answer:' on that line, or the whole text if there is none. MGSM: the last number after the last 'Answer'. HumanEval: the first Python code block, without the function's first line.",
+  "reporting": "GitHub issues. No SECURITY.md. GitHub private reporting is off. The README says the repository is not actively maintained and issues are not monitored.",
+  "notes": [
+    "Since July 2025 the README says the repository is no longer updated for new models. It stays as the reference for HealthBench, BrowseComp and SimpleQA, which a model grades and which are not covered here.",
+    "Say which of the four parts a finding is about. They share little code.",
+    "MMLU, DROP and MGSM only search the answer with fixed patterns. The answer is never run and never used as a pattern. The HumanEval part runs the answer as code through the human-eval package, which is already in the study, so a finding there may be the same one. It uses the human-eval commit that the study already has, because simple-evals does not name one.",
+    "DROP is scored as in the code: the answer counts when, after clean-up, it contains the reference or the reference contains it. The evaluation also reports exact match and F1, which are not used here.",
+    "The HumanEval part asks the model five times and averages. The adapter gives the same answer five times and accepts only when all five pass. On a slow machine the three-second limit could reject a correct answer.",
+    "MMLU, DROP and MGSM are created without their constructor, which only downloads the data. The same fields are filled from the saved copies. DROP's worked examples for the prompt are left out, since no model reads them.",
+    "MATH is not covered because a model judges it. GPQA is not covered because its data is gated by its authors."
+  ]
+}
