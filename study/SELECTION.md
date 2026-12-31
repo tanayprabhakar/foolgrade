@@ -65,3 +65,11 @@ hand-picked ones. Exceptions, all decided here:
 - IFEval has no answer key. The first five sample responses in the repository that
   follow their instructions, judged by reading them and counting words and commas
   separately, not by asking the grader.
+
+## Round two
+
+Added 31 December 2026, before any grader code of these benchmarks was read or run.
+
+Round two takes the candidates that round one did not reach, numbers 13 to 19 above, with the same
+rule and the same way of choosing tasks. The disk budget is another 1.5 GB. A benchmark that fails a
+point of the rule is listed below with the reason. Nothing is added to replace it.
