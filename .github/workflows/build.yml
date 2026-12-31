@@ -1,0 +1,62 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, name: macos-arm64, target: aarch64-apple-darwin }
+          - { os: ubuntu-24.04, name: linux-x64, target: x86_64-unknown-linux-musl }
+          - { os: ubuntu-24.04-arm, name: linux-arm64, target: aarch64-unknown-linux-musl }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      # Build for any processor of the kind, not only for the one that builds.
+      BLOOD_CPU: generic
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: anomalyco/blood/.github/actions/setup-blood@c3b7430d145ebedb7248e0b92a86780d14c8c211 # v0.0.28
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq clang lld llvm musl-dev
+      - run: ./verify.sh
+      # On Linux this makes a program with nothing else to install, on any distribution.
+      - run: blood build foolgrade.main -o foolgrade --release --target ${{ matrix.target }}
+      - name: Try the program that will be handed out
+        run: |
+          file foolgrade
+          ./foolgrade --version
+          code=0
+          ./foolgrade --answer examples/add.py -- python3 examples/tests_only.py '{answer}' || code=$?
+          test "$code" = 1
+          tar -czf foolgrade-${{ matrix.name }}.tar.gz foolgrade LICENSE README.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: foolgrade-${{ matrix.name }}
+          path: foolgrade-${{ matrix.name }}.tar.gz
+
+  # Runs only for a version tag, and only when every system passed.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          merge-multiple: true
+      - run: |
+          sha256sum foolgrade-*.tar.gz > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "foolgrade $GITHUB_REF_NAME" --generate-notes foolgrade-*.tar.gz SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
