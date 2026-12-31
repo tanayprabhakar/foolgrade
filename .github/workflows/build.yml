@@ -47,20 +47,3 @@ jobs:
         with:
           name: foolgrade-${{ matrix.name }}
           path: foolgrade-${{ matrix.name }}.tar.gz
-
-  # Runs only for a version tag, and only when every system passed.
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          merge-multiple: true
-      - run: |
-          sha256sum foolgrade-*.tar.gz > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "foolgrade $GITHUB_REF_NAME" --generate-notes foolgrade-*.tar.gz SHA256SUMS
-        env:
-          GH_TOKEN: ${{ github.token }}
