@@ -24,6 +24,8 @@ Everyone tests the answers. Hardly anyone tests the thing that marks them.
 
 CRUXEval is a public benchmark from Meta that asks AI models what a piece of code will output. I gave its official grader the same wrong answer to every single task. It accepted all 800.
 
+Meta has archived it, so that grader will stay as it is. But the check lives on: the copies in [Qwen3-Coder and OpenCompass](study/findings/cruxeval.md#the-original-is-archived-the-check-is-not-gone) fall for the same answer, on all 800 tasks each. Someone had [already spotted it](https://github.com/open-compass/opencompass/pull/2580) in OpenCompass, and a fix is waiting there.
+
 **Can you guess the answer?** It is in round 3 below. Or go straight to [the study](study/README.md): 12 benchmarks, 3 fooled, everything repeatable.
 
 ## Could you fool it?

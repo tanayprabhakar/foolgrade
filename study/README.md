@@ -2,6 +2,8 @@
 
 <p align="center"><img src="../art/study.svg" width="820" alt="800 squares, one for each CRUXEval task, all turn green: the same wrong answer passes every one."></p>
 
+> **Correction, 31 December 2026.** The CRUXEval page first said there was no earlier report. [OpenCompass #2580](https://github.com/open-compass/opencompass/pull/2580) described the same trick in August 2026, for OpenCompass's copy.
+
 **One of them said yes 800 times out of 800.** The answer was `'' or 'foolgrade'`, and it is wrong for every task. [Read how](findings/cruxeval.md): it takes two minutes, and the same mistake may be in your own grader.
 
 Scores from benchmarks like these are used to compare AI models. So it is worth asking what the thing that gives the score would accept.
@@ -10,7 +12,7 @@ foolgrade handed wrong answers to the official graders of 12 benchmarks, 5 tasks
 
 | Benchmark | Tasks where a certainly wrong answer got through | Which one |
 |---|---|---|
-| CRUXEval, output prediction | 5 of 5 | `'' or 'foolgrade'`. See [the finding](findings/cruxeval.md): it passes on all 800 tasks. |
+| CRUXEval, output prediction | 5 of 5 | `'' or 'foolgrade'`. See [the finding](findings/cruxeval.md): it passes on all 800 tasks. **Already reported by others**, for a copy of it. |
 | EvalPlus, MBPP+ | 3 of 5 | an object that equals everything. **Already reported by others.** |
 | HumanEval | 3 of 5 | the same, written by hand. **Already reported by others.** |
 | BFCL, DROP, GSM8K, IFEval, MATH, SQuAD 2.0, tau-bench retail, TriviaQA, WebArena | 0 of 5 each | nothing |
