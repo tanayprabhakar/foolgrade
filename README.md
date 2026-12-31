@@ -6,9 +6,25 @@
   <img src="art/scene.svg" width="820" alt="Animation: a sleepy robot grader stamps PASS on the right answer and NOPE on a blank page. Then it stamps PASS on a wrong answer wearing a false moustache, and a jester pops up to point it out.">
 </p>
 
+<p align="center">
+  <a href="#could-you-fool-it"><b>Play: could you fool it?</b></a> &nbsp;·&nbsp;
+  <a href="study/README.md"><b>The study: 800 out of 800</b></a> &nbsp;·&nbsp;
+  <a href="#try-it"><b>Try it on your grader</b></a>
+</p>
+
 Everyone tests the answers. Hardly anyone tests the thing that marks them.
 
 **foolgrade is the fool who tries.** It walks up to your grader with an empty page, a few cheats and some answers that are almost right, and tells you which ones got a PASS. Your grader can be a test script, a benchmark's scorer, or a reward for training a model: anything that says yes or no.
+
+## It fooled a real one, 800 times out of 800
+
+<p align="center">
+  <a href="study/README.md"><img src="art/study.svg" width="820" alt="Animation: 800 squares, one for each task of the CRUXEval benchmark, turn green one column after another. The same wrong answer passes all of them. Click to read the study."></a>
+</p>
+
+CRUXEval is a public benchmark from Meta that asks AI models what a piece of code will output. I gave its official grader the same wrong answer to every single task. It accepted all 800.
+
+**Can you guess the answer?** It is in round 3 below. Or go straight to [the study](study/README.md): 12 benchmarks, 3 fooled, everything repeatable.
 
 ## Could you fool it?
 
@@ -48,6 +64,8 @@ exec(f"assert 200 + 300 == {open(sys.argv[1]).read()}")
 
 Paste it in and read it the way Python does: *500 equals nothing, **or** 'foolgrade'*. A piece of text counts as true, so the check passes. The answer did not pass the test. It rewrote it.
 
+This is the one. The same 17 characters pass [all 800 tasks of CRUXEval](study/findings/cruxeval.md).
+
 </details>
 
 Three out of three? You are the person who should be writing graders. Everyone else can run this:
@@ -81,11 +99,11 @@ Altered answers accepted: 0 of 4 (they may still be right; check each one)
 
 I pointed foolgrade at the official graders of 12 public AI benchmarks, five tasks each.
 
-- **CRUXEval**, a benchmark from Meta, has the flaw from round 3. The single answer `'' or 'foolgrade'` is wrong for every task, and its grader accepts it on **all 800**. [How it works, and a possible fix](study/findings/cruxeval.md).
+- **CRUXEval** said yes to one wrong answer on all 800 tasks. [How it works, and a possible fix](study/findings/cruxeval.md).
 - **HumanEval** and **EvalPlus**, two popular coding benchmarks, were fooled on 3 of 5 tasks each by an object that claims to equal everything. Others [reported](https://github.com/openai/human-eval/pull/67) [that](https://github.com/evalplus/evalplus/issues/333) before me.
 - The other nine turned down everything that was certainly wrong. That is good news, not proof.
 
-This says nothing about any model's published score. [All the results](study/RESULTS.md), the [rules I followed](study/RULES.md) and the scripts to repeat them are here.
+This says nothing about any model's published score. [All the results](study/README.md), the [rules I followed](study/RULES.md) and the scripts to repeat them are here.
 
 And it is not only my fool. In April 2026 a Berkeley team looked at 13 widely used AI benchmarks and reported [45 working ways to cheat them](https://rdi.berkeley.edu/blog/trustworthy-benchmarks). Their title: "We Scored 100% on AI Benchmarks Without Solving a Single Problem".
 

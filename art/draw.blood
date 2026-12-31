@@ -1,15 +1,16 @@
-/// Draws the README's two animated pictures as SVG. `verify.sh` draws them again and compares.
+/// Draws the README's animated pictures as SVG. `verify.sh` draws them again and compares.
 namespace foolgrade.art
 
-/// `scene` draws the robot at work. `terminal COMMAND FILE` draws a terminal that runs the command
+/// `scene` draws the robot at work. `study` draws the CRUXEval result. `terminal COMMAND FILE` draws a terminal that runs the command
 /// and prints the text of the file.
 pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
     let args = std.os.args()
     let picture = match args.len() {
         1 if args[0] == "scene" => scene(),
+        1 if args[0] == "study" => study(),
         3 if args[0] == "terminal" => terminal(args[1], std.sys.Fs.read_text(args[2])?),
         _ => {
-            std.sys.Stdio.eprintln("usage: draw scene | draw terminal COMMAND FILE")
+            std.sys.Stdio.eprintln("usage: draw scene | draw study | draw terminal COMMAND FILE")
             return 2
         },
     }
@@ -241,6 +242,54 @@ fn jester() -> str {
     <circle cx="784" cy="215" r="13" fill="#d8f0ff"/><circle cx="784" cy="216" r="6" fill="#2b2a33"/>
     <path d="M794 225l22 26" stroke-width="7" stroke-linecap="round"/>
     </g>
+
+    """
+}
+
+/// How many tasks CRUXEval has. `study/findings/cruxeval.md` says how each was tried.
+const TASKS: u64 = 800
+const COLUMNS: u64 = 50
+
+/// One square for each CRUXEval task, turning green as the same wrong answer passes it.
+fn study() -> str {
+    let css = """
+        text { font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #fff }
+        .move { animation: 9s linear infinite }
+        .nod { animation: nod 1.1s ease-in-out infinite alternate; transform-origin: 770px 300px }
+        @keyframes nod { from { transform: rotate(-3deg) } to { transform: rotate(3deg) } }
+
+        """
+    // One animation for each column, so that the green sweeps from left to right.
+    let grid = ""
+    for column in 0..COLUMNS {
+        let at = 8 + column
+        css.push(".c$column { animation-name: c$column }\n")
+        css.push(frames("c$column", [(0, "fill: #4b4863"), (at, "fill: #4b4863"), (at + 2, "fill: #3ecf6e"), (97, "fill: #3ecf6e"), (100, "fill: #4b4863")]))
+        grid.push("<path class=\"move c$column\" fill=\"#3ecf6e\" d=\"")
+        for row in 0..TASKS / COLUMNS { grid.push("M${40 + column * 12} ${118 + row * 12}h9v9h-9z") }
+        grid.push("\"/>\n")
+    }
+    css.push(".sum { animation-name: sum }\n")
+    css.push(shown("sum", 60, 97))
+    """
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="title">
+    <title id="title">$TASKS squares, one for each CRUXEval task, all turn green: the same wrong answer passes every one.</title>
+    <style>
+    $css@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    </style>
+    <clipPath id="floor"><rect width="900" height="330"/></clipPath>
+    <clipPath id="card"><rect width="900" height="400" rx="18"/></clipPath>
+    <g clip-path="url(#card)">
+    <rect width="900" height="400" fill="#2a2839"/>
+    <text x="40" y="52" font-size="27" font-weight="800">One wrong answer. $TASKS tasks. $TASKS passes.</text>
+    <text x="40" y="88" font-size="19" style="fill: #ffb84d">The answer? ${"'' or 'foolgrade'".len()} characters of nonsense.</text>
+    $grid
+    <g clip-path="url(#floor)"><g transform="translate(-16 26)">${jester()}</g></g>
+    <g class="move sum" text-anchor="middle"><text x="754" y="108" font-size="40" font-weight="800" style="fill: #3ecf6e">$TASKS/$TASKS</text></g>
+    <rect y="330" width="900" height="70" fill="#383550"/>
+    <text x="40" y="371" font-size="17" style="fill: #c9c6dc">Each square is a task in CRUXEval, a benchmark from Meta. Its official grader said yes to all of them.</text>
+    </g>
+    </svg>
 
     """
 }

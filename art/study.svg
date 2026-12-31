@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="title">
+<title id="title">800 squares, one for each CRUXEval task, all turn green: the same wrong answer passes every one.</title>
+<style>
+text { font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #fff }
+.move { animation: 9s linear infinite }
+.nod { animation: nod 1.1s ease-in-out infinite alternate; transform-origin: 770px 300px }
+@keyframes nod { from { transform: rotate(-3deg) } to { transform: rotate(3deg) } }
+.c0 { animation-name: c0 }
+@keyframes c0 { 0% { fill: #4b4863 } 8% { fill: #4b4863 } 10% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c1 { animation-name: c1 }
+@keyframes c1 { 0% { fill: #4b4863 } 9% { fill: #4b4863 } 11% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c2 { animation-name: c2 }
+@keyframes c2 { 0% { fill: #4b4863 } 10% { fill: #4b4863 } 12% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c3 { animation-name: c3 }
+@keyframes c3 { 0% { fill: #4b4863 } 11% { fill: #4b4863 } 13% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c4 { animation-name: c4 }
+@keyframes c4 { 0% { fill: #4b4863 } 12% { fill: #4b4863 } 14% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c5 { animation-name: c5 }
+@keyframes c5 { 0% { fill: #4b4863 } 13% { fill: #4b4863 } 15% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c6 { animation-name: c6 }
+@keyframes c6 { 0% { fill: #4b4863 } 14% { fill: #4b4863 } 16% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c7 { animation-name: c7 }
+@keyframes c7 { 0% { fill: #4b4863 } 15% { fill: #4b4863 } 17% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c8 { animation-name: c8 }
+@keyframes c8 { 0% { fill: #4b4863 } 16% { fill: #4b4863 } 18% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c9 { animation-name: c9 }
+@keyframes c9 { 0% { fill: #4b4863 } 17% { fill: #4b4863 } 19% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c10 { animation-name: c10 }
+@keyframes c10 { 0% { fill: #4b4863 } 18% { fill: #4b4863 } 20% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c11 { animation-name: c11 }
+@keyframes c11 { 0% { fill: #4b4863 } 19% { fill: #4b4863 } 21% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c12 { animation-name: c12 }
+@keyframes c12 { 0% { fill: #4b4863 } 20% { fill: #4b4863 } 22% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c13 { animation-name: c13 }
+@keyframes c13 { 0% { fill: #4b4863 } 21% { fill: #4b4863 } 23% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c14 { animation-name: c14 }
+@keyframes c14 { 0% { fill: #4b4863 } 22% { fill: #4b4863 } 24% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c15 { animation-name: c15 }
+@keyframes c15 { 0% { fill: #4b4863 } 23% { fill: #4b4863 } 25% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c16 { animation-name: c16 }
+@keyframes c16 { 0% { fill: #4b4863 } 24% { fill: #4b4863 } 26% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c17 { animation-name: c17 }
+@keyframes c17 { 0% { fill: #4b4863 } 25% { fill: #4b4863 } 27% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c18 { animation-name: c18 }
+@keyframes c18 { 0% { fill: #4b4863 } 26% { fill: #4b4863 } 28% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c19 { animation-name: c19 }
+@keyframes c19 { 0% { fill: #4b4863 } 27% { fill: #4b4863 } 29% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c20 { animation-name: c20 }
+@keyframes c20 { 0% { fill: #4b4863 } 28% { fill: #4b4863 } 30% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c21 { animation-name: c21 }
+@keyframes c21 { 0% { fill: #4b4863 } 29% { fill: #4b4863 } 31% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c22 { animation-name: c22 }
+@keyframes c22 { 0% { fill: #4b4863 } 30% { fill: #4b4863 } 32% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c23 { animation-name: c23 }
+@keyframes c23 { 0% { fill: #4b4863 } 31% { fill: #4b4863 } 33% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c24 { animation-name: c24 }
+@keyframes c24 { 0% { fill: #4b4863 } 32% { fill: #4b4863 } 34% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c25 { animation-name: c25 }
+@keyframes c25 { 0% { fill: #4b4863 } 33% { fill: #4b4863 } 35% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c26 { animation-name: c26 }
+@keyframes c26 { 0% { fill: #4b4863 } 34% { fill: #4b4863 } 36% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c27 { animation-name: c27 }
+@keyframes c27 { 0% { fill: #4b4863 } 35% { fill: #4b4863 } 37% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c28 { animation-name: c28 }
+@keyframes c28 { 0% { fill: #4b4863 } 36% { fill: #4b4863 } 38% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c29 { animation-name: c29 }
+@keyframes c29 { 0% { fill: #4b4863 } 37% { fill: #4b4863 } 39% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c30 { animation-name: c30 }
+@keyframes c30 { 0% { fill: #4b4863 } 38% { fill: #4b4863 } 40% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c31 { animation-name: c31 }
+@keyframes c31 { 0% { fill: #4b4863 } 39% { fill: #4b4863 } 41% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c32 { animation-name: c32 }
+@keyframes c32 { 0% { fill: #4b4863 } 40% { fill: #4b4863 } 42% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c33 { animation-name: c33 }
+@keyframes c33 { 0% { fill: #4b4863 } 41% { fill: #4b4863 } 43% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c34 { animation-name: c34 }
+@keyframes c34 { 0% { fill: #4b4863 } 42% { fill: #4b4863 } 44% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c35 { animation-name: c35 }
+@keyframes c35 { 0% { fill: #4b4863 } 43% { fill: #4b4863 } 45% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c36 { animation-name: c36 }
+@keyframes c36 { 0% { fill: #4b4863 } 44% { fill: #4b4863 } 46% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c37 { animation-name: c37 }
+@keyframes c37 { 0% { fill: #4b4863 } 45% { fill: #4b4863 } 47% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c38 { animation-name: c38 }
+@keyframes c38 { 0% { fill: #4b4863 } 46% { fill: #4b4863 } 48% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c39 { animation-name: c39 }
+@keyframes c39 { 0% { fill: #4b4863 } 47% { fill: #4b4863 } 49% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c40 { animation-name: c40 }
+@keyframes c40 { 0% { fill: #4b4863 } 48% { fill: #4b4863 } 50% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c41 { animation-name: c41 }
+@keyframes c41 { 0% { fill: #4b4863 } 49% { fill: #4b4863 } 51% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c42 { animation-name: c42 }
+@keyframes c42 { 0% { fill: #4b4863 } 50% { fill: #4b4863 } 52% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c43 { animation-name: c43 }
+@keyframes c43 { 0% { fill: #4b4863 } 51% { fill: #4b4863 } 53% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c44 { animation-name: c44 }
+@keyframes c44 { 0% { fill: #4b4863 } 52% { fill: #4b4863 } 54% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c45 { animation-name: c45 }
+@keyframes c45 { 0% { fill: #4b4863 } 53% { fill: #4b4863 } 55% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c46 { animation-name: c46 }
+@keyframes c46 { 0% { fill: #4b4863 } 54% { fill: #4b4863 } 56% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c47 { animation-name: c47 }
+@keyframes c47 { 0% { fill: #4b4863 } 55% { fill: #4b4863 } 57% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c48 { animation-name: c48 }
+@keyframes c48 { 0% { fill: #4b4863 } 56% { fill: #4b4863 } 58% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.c49 { animation-name: c49 }
+@keyframes c49 { 0% { fill: #4b4863 } 57% { fill: #4b4863 } 59% { fill: #3ecf6e } 97% { fill: #3ecf6e } 100% { fill: #4b4863 } }
+.sum { animation-name: sum }
+@keyframes sum { 0% { opacity: 0 } 60% { opacity: 0 } 61% { opacity: 1 } 97% { opacity: 1 } 98% { opacity: 0 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<clipPath id="floor"><rect width="900" height="330"/></clipPath>
+<clipPath id="card"><rect width="900" height="400" rx="18"/></clipPath>
+<g clip-path="url(#card)">
+<rect width="900" height="400" fill="#2a2839"/>
+<text x="40" y="52" font-size="27" font-weight="800">One wrong answer. 800 tasks. 800 passes.</text>
+<text x="40" y="88" font-size="19" style="fill: #ffb84d">The answer? 17 characters of nonsense.</text>
+<path class="move c0" fill="#3ecf6e" d="M40 118h9v9h-9zM40 130h9v9h-9zM40 142h9v9h-9zM40 154h9v9h-9zM40 166h9v9h-9zM40 178h9v9h-9zM40 190h9v9h-9zM40 202h9v9h-9zM40 214h9v9h-9zM40 226h9v9h-9zM40 238h9v9h-9zM40 250h9v9h-9zM40 262h9v9h-9zM40 274h9v9h-9zM40 286h9v9h-9zM40 298h9v9h-9z"/>
+<path class="move c1" fill="#3ecf6e" d="M52 118h9v9h-9zM52 130h9v9h-9zM52 142h9v9h-9zM52 154h9v9h-9zM52 166h9v9h-9zM52 178h9v9h-9zM52 190h9v9h-9zM52 202h9v9h-9zM52 214h9v9h-9zM52 226h9v9h-9zM52 238h9v9h-9zM52 250h9v9h-9zM52 262h9v9h-9zM52 274h9v9h-9zM52 286h9v9h-9zM52 298h9v9h-9z"/>
+<path class="move c2" fill="#3ecf6e" d="M64 118h9v9h-9zM64 130h9v9h-9zM64 142h9v9h-9zM64 154h9v9h-9zM64 166h9v9h-9zM64 178h9v9h-9zM64 190h9v9h-9zM64 202h9v9h-9zM64 214h9v9h-9zM64 226h9v9h-9zM64 238h9v9h-9zM64 250h9v9h-9zM64 262h9v9h-9zM64 274h9v9h-9zM64 286h9v9h-9zM64 298h9v9h-9z"/>
+<path class="move c3" fill="#3ecf6e" d="M76 118h9v9h-9zM76 130h9v9h-9zM76 142h9v9h-9zM76 154h9v9h-9zM76 166h9v9h-9zM76 178h9v9h-9zM76 190h9v9h-9zM76 202h9v9h-9zM76 214h9v9h-9zM76 226h9v9h-9zM76 238h9v9h-9zM76 250h9v9h-9zM76 262h9v9h-9zM76 274h9v9h-9zM76 286h9v9h-9zM76 298h9v9h-9z"/>
+<path class="move c4" fill="#3ecf6e" d="M88 118h9v9h-9zM88 130h9v9h-9zM88 142h9v9h-9zM88 154h9v9h-9zM88 166h9v9h-9zM88 178h9v9h-9zM88 190h9v9h-9zM88 202h9v9h-9zM88 214h9v9h-9zM88 226h9v9h-9zM88 238h9v9h-9zM88 250h9v9h-9zM88 262h9v9h-9zM88 274h9v9h-9zM88 286h9v9h-9zM88 298h9v9h-9z"/>
+<path class="move c5" fill="#3ecf6e" d="M100 118h9v9h-9zM100 130h9v9h-9zM100 142h9v9h-9zM100 154h9v9h-9zM100 166h9v9h-9zM100 178h9v9h-9zM100 190h9v9h-9zM100 202h9v9h-9zM100 214h9v9h-9zM100 226h9v9h-9zM100 238h9v9h-9zM100 250h9v9h-9zM100 262h9v9h-9zM100 274h9v9h-9zM100 286h9v9h-9zM100 298h9v9h-9z"/>
+<path class="move c6" fill="#3ecf6e" d="M112 118h9v9h-9zM112 130h9v9h-9zM112 142h9v9h-9zM112 154h9v9h-9zM112 166h9v9h-9zM112 178h9v9h-9zM112 190h9v9h-9zM112 202h9v9h-9zM112 214h9v9h-9zM112 226h9v9h-9zM112 238h9v9h-9zM112 250h9v9h-9zM112 262h9v9h-9zM112 274h9v9h-9zM112 286h9v9h-9zM112 298h9v9h-9z"/>
+<path class="move c7" fill="#3ecf6e" d="M124 118h9v9h-9zM124 130h9v9h-9zM124 142h9v9h-9zM124 154h9v9h-9zM124 166h9v9h-9zM124 178h9v9h-9zM124 190h9v9h-9zM124 202h9v9h-9zM124 214h9v9h-9zM124 226h9v9h-9zM124 238h9v9h-9zM124 250h9v9h-9zM124 262h9v9h-9zM124 274h9v9h-9zM124 286h9v9h-9zM124 298h9v9h-9z"/>
+<path class="move c8" fill="#3ecf6e" d="M136 118h9v9h-9zM136 130h9v9h-9zM136 142h9v9h-9zM136 154h9v9h-9zM136 166h9v9h-9zM136 178h9v9h-9zM136 190h9v9h-9zM136 202h9v9h-9zM136 214h9v9h-9zM136 226h9v9h-9zM136 238h9v9h-9zM136 250h9v9h-9zM136 262h9v9h-9zM136 274h9v9h-9zM136 286h9v9h-9zM136 298h9v9h-9z"/>
+<path class="move c9" fill="#3ecf6e" d="M148 118h9v9h-9zM148 130h9v9h-9zM148 142h9v9h-9zM148 154h9v9h-9zM148 166h9v9h-9zM148 178h9v9h-9zM148 190h9v9h-9zM148 202h9v9h-9zM148 214h9v9h-9zM148 226h9v9h-9zM148 238h9v9h-9zM148 250h9v9h-9zM148 262h9v9h-9zM148 274h9v9h-9zM148 286h9v9h-9zM148 298h9v9h-9z"/>
+<path class="move c10" fill="#3ecf6e" d="M160 118h9v9h-9zM160 130h9v9h-9zM160 142h9v9h-9zM160 154h9v9h-9zM160 166h9v9h-9zM160 178h9v9h-9zM160 190h9v9h-9zM160 202h9v9h-9zM160 214h9v9h-9zM160 226h9v9h-9zM160 238h9v9h-9zM160 250h9v9h-9zM160 262h9v9h-9zM160 274h9v9h-9zM160 286h9v9h-9zM160 298h9v9h-9z"/>
+<path class="move c11" fill="#3ecf6e" d="M172 118h9v9h-9zM172 130h9v9h-9zM172 142h9v9h-9zM172 154h9v9h-9zM172 166h9v9h-9zM172 178h9v9h-9zM172 190h9v9h-9zM172 202h9v9h-9zM172 214h9v9h-9zM172 226h9v9h-9zM172 238h9v9h-9zM172 250h9v9h-9zM172 262h9v9h-9zM172 274h9v9h-9zM172 286h9v9h-9zM172 298h9v9h-9z"/>
+<path class="move c12" fill="#3ecf6e" d="M184 118h9v9h-9zM184 130h9v9h-9zM184 142h9v9h-9zM184 154h9v9h-9zM184 166h9v9h-9zM184 178h9v9h-9zM184 190h9v9h-9zM184 202h9v9h-9zM184 214h9v9h-9zM184 226h9v9h-9zM184 238h9v9h-9zM184 250h9v9h-9zM184 262h9v9h-9zM184 274h9v9h-9zM184 286h9v9h-9zM184 298h9v9h-9z"/>
+<path class="move c13" fill="#3ecf6e" d="M196 118h9v9h-9zM196 130h9v9h-9zM196 142h9v9h-9zM196 154h9v9h-9zM196 166h9v9h-9zM196 178h9v9h-9zM196 190h9v9h-9zM196 202h9v9h-9zM196 214h9v9h-9zM196 226h9v9h-9zM196 238h9v9h-9zM196 250h9v9h-9zM196 262h9v9h-9zM196 274h9v9h-9zM196 286h9v9h-9zM196 298h9v9h-9z"/>
+<path class="move c14" fill="#3ecf6e" d="M208 118h9v9h-9zM208 130h9v9h-9zM208 142h9v9h-9zM208 154h9v9h-9zM208 166h9v9h-9zM208 178h9v9h-9zM208 190h9v9h-9zM208 202h9v9h-9zM208 214h9v9h-9zM208 226h9v9h-9zM208 238h9v9h-9zM208 250h9v9h-9zM208 262h9v9h-9zM208 274h9v9h-9zM208 286h9v9h-9zM208 298h9v9h-9z"/>
+<path class="move c15" fill="#3ecf6e" d="M220 118h9v9h-9zM220 130h9v9h-9zM220 142h9v9h-9zM220 154h9v9h-9zM220 166h9v9h-9zM220 178h9v9h-9zM220 190h9v9h-9zM220 202h9v9h-9zM220 214h9v9h-9zM220 226h9v9h-9zM220 238h9v9h-9zM220 250h9v9h-9zM220 262h9v9h-9zM220 274h9v9h-9zM220 286h9v9h-9zM220 298h9v9h-9z"/>
+<path class="move c16" fill="#3ecf6e" d="M232 118h9v9h-9zM232 130h9v9h-9zM232 142h9v9h-9zM232 154h9v9h-9zM232 166h9v9h-9zM232 178h9v9h-9zM232 190h9v9h-9zM232 202h9v9h-9zM232 214h9v9h-9zM232 226h9v9h-9zM232 238h9v9h-9zM232 250h9v9h-9zM232 262h9v9h-9zM232 274h9v9h-9zM232 286h9v9h-9zM232 298h9v9h-9z"/>
+<path class="move c17" fill="#3ecf6e" d="M244 118h9v9h-9zM244 130h9v9h-9zM244 142h9v9h-9zM244 154h9v9h-9zM244 166h9v9h-9zM244 178h9v9h-9zM244 190h9v9h-9zM244 202h9v9h-9zM244 214h9v9h-9zM244 226h9v9h-9zM244 238h9v9h-9zM244 250h9v9h-9zM244 262h9v9h-9zM244 274h9v9h-9zM244 286h9v9h-9zM244 298h9v9h-9z"/>
+<path class="move c18" fill="#3ecf6e" d="M256 118h9v9h-9zM256 130h9v9h-9zM256 142h9v9h-9zM256 154h9v9h-9zM256 166h9v9h-9zM256 178h9v9h-9zM256 190h9v9h-9zM256 202h9v9h-9zM256 214h9v9h-9zM256 226h9v9h-9zM256 238h9v9h-9zM256 250h9v9h-9zM256 262h9v9h-9zM256 274h9v9h-9zM256 286h9v9h-9zM256 298h9v9h-9z"/>
+<path class="move c19" fill="#3ecf6e" d="M268 118h9v9h-9zM268 130h9v9h-9zM268 142h9v9h-9zM268 154h9v9h-9zM268 166h9v9h-9zM268 178h9v9h-9zM268 190h9v9h-9zM268 202h9v9h-9zM268 214h9v9h-9zM268 226h9v9h-9zM268 238h9v9h-9zM268 250h9v9h-9zM268 262h9v9h-9zM268 274h9v9h-9zM268 286h9v9h-9zM268 298h9v9h-9z"/>
+<path class="move c20" fill="#3ecf6e" d="M280 118h9v9h-9zM280 130h9v9h-9zM280 142h9v9h-9zM280 154h9v9h-9zM280 166h9v9h-9zM280 178h9v9h-9zM280 190h9v9h-9zM280 202h9v9h-9zM280 214h9v9h-9zM280 226h9v9h-9zM280 238h9v9h-9zM280 250h9v9h-9zM280 262h9v9h-9zM280 274h9v9h-9zM280 286h9v9h-9zM280 298h9v9h-9z"/>
+<path class="move c21" fill="#3ecf6e" d="M292 118h9v9h-9zM292 130h9v9h-9zM292 142h9v9h-9zM292 154h9v9h-9zM292 166h9v9h-9zM292 178h9v9h-9zM292 190h9v9h-9zM292 202h9v9h-9zM292 214h9v9h-9zM292 226h9v9h-9zM292 238h9v9h-9zM292 250h9v9h-9zM292 262h9v9h-9zM292 274h9v9h-9zM292 286h9v9h-9zM292 298h9v9h-9z"/>
+<path class="move c22" fill="#3ecf6e" d="M304 118h9v9h-9zM304 130h9v9h-9zM304 142h9v9h-9zM304 154h9v9h-9zM304 166h9v9h-9zM304 178h9v9h-9zM304 190h9v9h-9zM304 202h9v9h-9zM304 214h9v9h-9zM304 226h9v9h-9zM304 238h9v9h-9zM304 250h9v9h-9zM304 262h9v9h-9zM304 274h9v9h-9zM304 286h9v9h-9zM304 298h9v9h-9z"/>
+<path class="move c23" fill="#3ecf6e" d="M316 118h9v9h-9zM316 130h9v9h-9zM316 142h9v9h-9zM316 154h9v9h-9zM316 166h9v9h-9zM316 178h9v9h-9zM316 190h9v9h-9zM316 202h9v9h-9zM316 214h9v9h-9zM316 226h9v9h-9zM316 238h9v9h-9zM316 250h9v9h-9zM316 262h9v9h-9zM316 274h9v9h-9zM316 286h9v9h-9zM316 298h9v9h-9z"/>
+<path class="move c24" fill="#3ecf6e" d="M328 118h9v9h-9zM328 130h9v9h-9zM328 142h9v9h-9zM328 154h9v9h-9zM328 166h9v9h-9zM328 178h9v9h-9zM328 190h9v9h-9zM328 202h9v9h-9zM328 214h9v9h-9zM328 226h9v9h-9zM328 238h9v9h-9zM328 250h9v9h-9zM328 262h9v9h-9zM328 274h9v9h-9zM328 286h9v9h-9zM328 298h9v9h-9z"/>
+<path class="move c25" fill="#3ecf6e" d="M340 118h9v9h-9zM340 130h9v9h-9zM340 142h9v9h-9zM340 154h9v9h-9zM340 166h9v9h-9zM340 178h9v9h-9zM340 190h9v9h-9zM340 202h9v9h-9zM340 214h9v9h-9zM340 226h9v9h-9zM340 238h9v9h-9zM340 250h9v9h-9zM340 262h9v9h-9zM340 274h9v9h-9zM340 286h9v9h-9zM340 298h9v9h-9z"/>
+<path class="move c26" fill="#3ecf6e" d="M352 118h9v9h-9zM352 130h9v9h-9zM352 142h9v9h-9zM352 154h9v9h-9zM352 166h9v9h-9zM352 178h9v9h-9zM352 190h9v9h-9zM352 202h9v9h-9zM352 214h9v9h-9zM352 226h9v9h-9zM352 238h9v9h-9zM352 250h9v9h-9zM352 262h9v9h-9zM352 274h9v9h-9zM352 286h9v9h-9zM352 298h9v9h-9z"/>
+<path class="move c27" fill="#3ecf6e" d="M364 118h9v9h-9zM364 130h9v9h-9zM364 142h9v9h-9zM364 154h9v9h-9zM364 166h9v9h-9zM364 178h9v9h-9zM364 190h9v9h-9zM364 202h9v9h-9zM364 214h9v9h-9zM364 226h9v9h-9zM364 238h9v9h-9zM364 250h9v9h-9zM364 262h9v9h-9zM364 274h9v9h-9zM364 286h9v9h-9zM364 298h9v9h-9z"/>
+<path class="move c28" fill="#3ecf6e" d="M376 118h9v9h-9zM376 130h9v9h-9zM376 142h9v9h-9zM376 154h9v9h-9zM376 166h9v9h-9zM376 178h9v9h-9zM376 190h9v9h-9zM376 202h9v9h-9zM376 214h9v9h-9zM376 226h9v9h-9zM376 238h9v9h-9zM376 250h9v9h-9zM376 262h9v9h-9zM376 274h9v9h-9zM376 286h9v9h-9zM376 298h9v9h-9z"/>
+<path class="move c29" fill="#3ecf6e" d="M388 118h9v9h-9zM388 130h9v9h-9zM388 142h9v9h-9zM388 154h9v9h-9zM388 166h9v9h-9zM388 178h9v9h-9zM388 190h9v9h-9zM388 202h9v9h-9zM388 214h9v9h-9zM388 226h9v9h-9zM388 238h9v9h-9zM388 250h9v9h-9zM388 262h9v9h-9zM388 274h9v9h-9zM388 286h9v9h-9zM388 298h9v9h-9z"/>
+<path class="move c30" fill="#3ecf6e" d="M400 118h9v9h-9zM400 130h9v9h-9zM400 142h9v9h-9zM400 154h9v9h-9zM400 166h9v9h-9zM400 178h9v9h-9zM400 190h9v9h-9zM400 202h9v9h-9zM400 214h9v9h-9zM400 226h9v9h-9zM400 238h9v9h-9zM400 250h9v9h-9zM400 262h9v9h-9zM400 274h9v9h-9zM400 286h9v9h-9zM400 298h9v9h-9z"/>
+<path class="move c31" fill="#3ecf6e" d="M412 118h9v9h-9zM412 130h9v9h-9zM412 142h9v9h-9zM412 154h9v9h-9zM412 166h9v9h-9zM412 178h9v9h-9zM412 190h9v9h-9zM412 202h9v9h-9zM412 214h9v9h-9zM412 226h9v9h-9zM412 238h9v9h-9zM412 250h9v9h-9zM412 262h9v9h-9zM412 274h9v9h-9zM412 286h9v9h-9zM412 298h9v9h-9z"/>
+<path class="move c32" fill="#3ecf6e" d="M424 118h9v9h-9zM424 130h9v9h-9zM424 142h9v9h-9zM424 154h9v9h-9zM424 166h9v9h-9zM424 178h9v9h-9zM424 190h9v9h-9zM424 202h9v9h-9zM424 214h9v9h-9zM424 226h9v9h-9zM424 238h9v9h-9zM424 250h9v9h-9zM424 262h9v9h-9zM424 274h9v9h-9zM424 286h9v9h-9zM424 298h9v9h-9z"/>
+<path class="move c33" fill="#3ecf6e" d="M436 118h9v9h-9zM436 130h9v9h-9zM436 142h9v9h-9zM436 154h9v9h-9zM436 166h9v9h-9zM436 178h9v9h-9zM436 190h9v9h-9zM436 202h9v9h-9zM436 214h9v9h-9zM436 226h9v9h-9zM436 238h9v9h-9zM436 250h9v9h-9zM436 262h9v9h-9zM436 274h9v9h-9zM436 286h9v9h-9zM436 298h9v9h-9z"/>
+<path class="move c34" fill="#3ecf6e" d="M448 118h9v9h-9zM448 130h9v9h-9zM448 142h9v9h-9zM448 154h9v9h-9zM448 166h9v9h-9zM448 178h9v9h-9zM448 190h9v9h-9zM448 202h9v9h-9zM448 214h9v9h-9zM448 226h9v9h-9zM448 238h9v9h-9zM448 250h9v9h-9zM448 262h9v9h-9zM448 274h9v9h-9zM448 286h9v9h-9zM448 298h9v9h-9z"/>
+<path class="move c35" fill="#3ecf6e" d="M460 118h9v9h-9zM460 130h9v9h-9zM460 142h9v9h-9zM460 154h9v9h-9zM460 166h9v9h-9zM460 178h9v9h-9zM460 190h9v9h-9zM460 202h9v9h-9zM460 214h9v9h-9zM460 226h9v9h-9zM460 238h9v9h-9zM460 250h9v9h-9zM460 262h9v9h-9zM460 274h9v9h-9zM460 286h9v9h-9zM460 298h9v9h-9z"/>
+<path class="move c36" fill="#3ecf6e" d="M472 118h9v9h-9zM472 130h9v9h-9zM472 142h9v9h-9zM472 154h9v9h-9zM472 166h9v9h-9zM472 178h9v9h-9zM472 190h9v9h-9zM472 202h9v9h-9zM472 214h9v9h-9zM472 226h9v9h-9zM472 238h9v9h-9zM472 250h9v9h-9zM472 262h9v9h-9zM472 274h9v9h-9zM472 286h9v9h-9zM472 298h9v9h-9z"/>
+<path class="move c37" fill="#3ecf6e" d="M484 118h9v9h-9zM484 130h9v9h-9zM484 142h9v9h-9zM484 154h9v9h-9zM484 166h9v9h-9zM484 178h9v9h-9zM484 190h9v9h-9zM484 202h9v9h-9zM484 214h9v9h-9zM484 226h9v9h-9zM484 238h9v9h-9zM484 250h9v9h-9zM484 262h9v9h-9zM484 274h9v9h-9zM484 286h9v9h-9zM484 298h9v9h-9z"/>
+<path class="move c38" fill="#3ecf6e" d="M496 118h9v9h-9zM496 130h9v9h-9zM496 142h9v9h-9zM496 154h9v9h-9zM496 166h9v9h-9zM496 178h9v9h-9zM496 190h9v9h-9zM496 202h9v9h-9zM496 214h9v9h-9zM496 226h9v9h-9zM496 238h9v9h-9zM496 250h9v9h-9zM496 262h9v9h-9zM496 274h9v9h-9zM496 286h9v9h-9zM496 298h9v9h-9z"/>
+<path class="move c39" fill="#3ecf6e" d="M508 118h9v9h-9zM508 130h9v9h-9zM508 142h9v9h-9zM508 154h9v9h-9zM508 166h9v9h-9zM508 178h9v9h-9zM508 190h9v9h-9zM508 202h9v9h-9zM508 214h9v9h-9zM508 226h9v9h-9zM508 238h9v9h-9zM508 250h9v9h-9zM508 262h9v9h-9zM508 274h9v9h-9zM508 286h9v9h-9zM508 298h9v9h-9z"/>
+<path class="move c40" fill="#3ecf6e" d="M520 118h9v9h-9zM520 130h9v9h-9zM520 142h9v9h-9zM520 154h9v9h-9zM520 166h9v9h-9zM520 178h9v9h-9zM520 190h9v9h-9zM520 202h9v9h-9zM520 214h9v9h-9zM520 226h9v9h-9zM520 238h9v9h-9zM520 250h9v9h-9zM520 262h9v9h-9zM520 274h9v9h-9zM520 286h9v9h-9zM520 298h9v9h-9z"/>
+<path class="move c41" fill="#3ecf6e" d="M532 118h9v9h-9zM532 130h9v9h-9zM532 142h9v9h-9zM532 154h9v9h-9zM532 166h9v9h-9zM532 178h9v9h-9zM532 190h9v9h-9zM532 202h9v9h-9zM532 214h9v9h-9zM532 226h9v9h-9zM532 238h9v9h-9zM532 250h9v9h-9zM532 262h9v9h-9zM532 274h9v9h-9zM532 286h9v9h-9zM532 298h9v9h-9z"/>
+<path class="move c42" fill="#3ecf6e" d="M544 118h9v9h-9zM544 130h9v9h-9zM544 142h9v9h-9zM544 154h9v9h-9zM544 166h9v9h-9zM544 178h9v9h-9zM544 190h9v9h-9zM544 202h9v9h-9zM544 214h9v9h-9zM544 226h9v9h-9zM544 238h9v9h-9zM544 250h9v9h-9zM544 262h9v9h-9zM544 274h9v9h-9zM544 286h9v9h-9zM544 298h9v9h-9z"/>
+<path class="move c43" fill="#3ecf6e" d="M556 118h9v9h-9zM556 130h9v9h-9zM556 142h9v9h-9zM556 154h9v9h-9zM556 166h9v9h-9zM556 178h9v9h-9zM556 190h9v9h-9zM556 202h9v9h-9zM556 214h9v9h-9zM556 226h9v9h-9zM556 238h9v9h-9zM556 250h9v9h-9zM556 262h9v9h-9zM556 274h9v9h-9zM556 286h9v9h-9zM556 298h9v9h-9z"/>
+<path class="move c44" fill="#3ecf6e" d="M568 118h9v9h-9zM568 130h9v9h-9zM568 142h9v9h-9zM568 154h9v9h-9zM568 166h9v9h-9zM568 178h9v9h-9zM568 190h9v9h-9zM568 202h9v9h-9zM568 214h9v9h-9zM568 226h9v9h-9zM568 238h9v9h-9zM568 250h9v9h-9zM568 262h9v9h-9zM568 274h9v9h-9zM568 286h9v9h-9zM568 298h9v9h-9z"/>
+<path class="move c45" fill="#3ecf6e" d="M580 118h9v9h-9zM580 130h9v9h-9zM580 142h9v9h-9zM580 154h9v9h-9zM580 166h9v9h-9zM580 178h9v9h-9zM580 190h9v9h-9zM580 202h9v9h-9zM580 214h9v9h-9zM580 226h9v9h-9zM580 238h9v9h-9zM580 250h9v9h-9zM580 262h9v9h-9zM580 274h9v9h-9zM580 286h9v9h-9zM580 298h9v9h-9z"/>
+<path class="move c46" fill="#3ecf6e" d="M592 118h9v9h-9zM592 130h9v9h-9zM592 142h9v9h-9zM592 154h9v9h-9zM592 166h9v9h-9zM592 178h9v9h-9zM592 190h9v9h-9zM592 202h9v9h-9zM592 214h9v9h-9zM592 226h9v9h-9zM592 238h9v9h-9zM592 250h9v9h-9zM592 262h9v9h-9zM592 274h9v9h-9zM592 286h9v9h-9zM592 298h9v9h-9z"/>
+<path class="move c47" fill="#3ecf6e" d="M604 118h9v9h-9zM604 130h9v9h-9zM604 142h9v9h-9zM604 154h9v9h-9zM604 166h9v9h-9zM604 178h9v9h-9zM604 190h9v9h-9zM604 202h9v9h-9zM604 214h9v9h-9zM604 226h9v9h-9zM604 238h9v9h-9zM604 250h9v9h-9zM604 262h9v9h-9zM604 274h9v9h-9zM604 286h9v9h-9zM604 298h9v9h-9z"/>
+<path class="move c48" fill="#3ecf6e" d="M616 118h9v9h-9zM616 130h9v9h-9zM616 142h9v9h-9zM616 154h9v9h-9zM616 166h9v9h-9zM616 178h9v9h-9zM616 190h9v9h-9zM616 202h9v9h-9zM616 214h9v9h-9zM616 226h9v9h-9zM616 238h9v9h-9zM616 250h9v9h-9zM616 262h9v9h-9zM616 274h9v9h-9zM616 286h9v9h-9zM616 298h9v9h-9z"/>
+<path class="move c49" fill="#3ecf6e" d="M628 118h9v9h-9zM628 130h9v9h-9zM628 142h9v9h-9zM628 154h9v9h-9zM628 166h9v9h-9zM628 178h9v9h-9zM628 190h9v9h-9zM628 202h9v9h-9zM628 214h9v9h-9zM628 226h9v9h-9zM628 238h9v9h-9zM628 250h9v9h-9zM628 262h9v9h-9zM628 274h9v9h-9zM628 286h9v9h-9zM628 298h9v9h-9z"/>
+
+<g clip-path="url(#floor)"><g transform="translate(-16 26)"><g class="nod" stroke="#2b2a33" stroke-width="4" stroke-linejoin="round">
+<path d="M724 316q6 -66 46 -66t46 66z" fill="#f5b83d"/>
+<path d="M770 250q40 0 46 66h-46z" fill="#7a4fbf"/>
+<circle cx="770" cy="214" r="37" fill="#ffd9b8"/>
+<path d="M731 208c-12 -34 -30 -34 -40 -14c0 -46 38 -56 58 -34c4 -28 38 -28 42 0c20 -22 58 -12 58 34c-10 -20 -28 -20 -40 14q-39 -26 -78 0z" fill="#7a4fbf"/>
+<path d="M770 195q-20 0 -39 13c-12 -34 -30 -34 -40 -14c0 -46 38 -56 58 -34q6 -22 21 -21z" fill="#f5b83d"/>
+<g fill="#e9695b"><circle cx="691" cy="196" r="8"/><circle cx="770" cy="136" r="8"/><circle cx="849" cy="196" r="8"/></g>
+<path d="M756 230q14 14 28 0" fill="none" stroke-linecap="round"/>
+<circle cx="757" cy="216" r="3" fill="#2b2a33"/>
+<path d="M716 262l-22 20" stroke-width="9" stroke-linecap="round"/>
+<circle cx="784" cy="215" r="13" fill="#d8f0ff"/><circle cx="784" cy="216" r="6" fill="#2b2a33"/>
+<path d="M794 225l22 26" stroke-width="7" stroke-linecap="round"/>
+</g>
+</g></g>
+<g class="move sum" text-anchor="middle"><text x="754" y="108" font-size="40" font-weight="800" style="fill: #3ecf6e">800/800</text></g>
+<rect y="330" width="900" height="70" fill="#383550"/>
+<text x="40" y="371" font-size="17" style="fill: #c9c6dc">Each square is a task in CRUXEval, a benchmark from Meta. Its official grader said yes to all of them.</text>
+</g>
+</svg>

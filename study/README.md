@@ -1,6 +1,10 @@
-# Results: 12 public benchmarks, 31 December 2026
+# I handed wrong answers to 12 AI benchmarks
 
-Something wrong here? Please [open an issue](https://github.com/tanayprabhakar/foolgrade/issues). Corrections go at the top of this page. How the study was done: [rules](RULES.md) and [choice of benchmarks](SELECTION.md).
+<p align="center"><img src="../art/study.svg" width="820" alt="800 squares, one for each CRUXEval task, all turn green: the same wrong answer passes every one."></p>
+
+**One of them said yes 800 times out of 800.** The answer was `'' or 'foolgrade'`, and it is wrong for every task. [Read how](findings/cruxeval.md): it takes two minutes, and the same mistake may be in your own grader.
+
+Scores from benchmarks like these are used to compare AI models. So it is worth asking what the thing that gives the score would accept.
 
 foolgrade handed wrong answers to the official graders of 12 benchmarks, 5 tasks each. On 9 of them, no certainly wrong answer was accepted. On 3, at least one was.
 
@@ -12,6 +16,8 @@ foolgrade handed wrong answers to the official graders of 12 benchmarks, 5 tasks
 | BFCL, DROP, GSM8K, IFEval, MATH, SQuAD 2.0, tau-bench retail, TriviaQA, WebArena | 0 of 5 each | nothing |
 
 These numbers say nothing about any published score, or about anyone's intentions.
+
+Tested on 31 December 2026. How it was done: [the rules](RULES.md) and [how the benchmarks were chosen](SELECTION.md). Something wrong here? Please [open an issue](https://github.com/tanayprabhakar/foolgrade/issues); corrections go at the top of this page.
 
 ## HumanEval and EvalPlus
 Both compare what the submitted code returns with the expected value, using `==`. In Python an object can decide for itself what it equals, so code that returns one passes without solving the task. That answer is wrong because it never uses the task's input. It fails on tasks that do more than compare, such as subtracting.
